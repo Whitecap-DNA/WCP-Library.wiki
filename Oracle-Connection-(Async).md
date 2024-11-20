@@ -4,6 +4,7 @@ The AsyncOracleConnection is an async connection manager for oracle.
 
 It's initiated by calling it, and then calling it's set user method.
 
+Optionally, you can pass it two integers: max_connections and min_connections
 
 ***
 
