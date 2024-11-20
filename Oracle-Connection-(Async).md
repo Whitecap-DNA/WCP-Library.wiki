@@ -1,6 +1,6 @@
 # AsyncOracleConnection
 
-The AsyncOracleConnectionis an async connection manager for oracle.
+The AsyncOracleConnection is an async connection manager for oracle.
 
 It's initiated by calling it, and then calling it's set user method.
 
