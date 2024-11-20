@@ -5,7 +5,7 @@ The OracleCredentialManager is a credential manager for the Oracle credentials u
 It's initiated by passing along the PasswordState (the Vault) API key for the OracleDB credentials list.
 
 ```
-from wcp_library._credentials.oracle import OracleCredentialManager
+from wcp_library.credentials.oracle import OracleCredentialManager
 
 CredentialsManager = OracleCredentialManager(<API_KEY>)
 ```
