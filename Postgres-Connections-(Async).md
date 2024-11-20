@@ -32,7 +32,7 @@ credentials = await CredentialsManager.get_credentials(<postgres username>)
 
 ### update_credential
 
-async def update_credential(self, credentials_dict: dict) -> bool:
+`async def update_credential(self, credentials_dict: dict) -> bool:`
 
 Update credentials is used to update existing entries in Password State (the Vault), with whatever is passed to the function.
 
