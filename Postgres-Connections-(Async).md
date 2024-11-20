@@ -113,7 +113,7 @@ await PostgresConnection.execute_many(query=query, packed_data=export_dict)
 
 `async def export_DF_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
 
-"export_DF_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/_new#execute_many) that does the work for you, to export a pandas dataframe to the Postgres database.
+"export_DF_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connections-(Async)#execute_many) that does the work for you, to export a pandas dataframe to the Postgres database.
 
 It takes in the parameters: pandas DF, output table name, column list, and an optional bool to remove_nan values from export.
 
