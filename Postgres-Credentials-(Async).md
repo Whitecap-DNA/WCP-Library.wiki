@@ -65,7 +65,7 @@ The credentials_dict parameter is required to have the following key/value pairs
 * Port
 * Service or SID
 
-It's essentially easier to get an existing credential using [get_credential()](https://github.com/Whitecap-DNA/WCP-Library/wiki/_new#get_credentialsself-username-str---dict) and modifying it to contain the new passwords information.
+It's essentially easier to get an existing credential using [get_credential()](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Credentials-(Async)#get_credentials) and modifying it to contain the new passwords information.
 
 The return boolean is an indicator on successful entry with the Vault. 
 
