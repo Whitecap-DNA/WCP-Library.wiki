@@ -13,7 +13,7 @@ Every method besides set_user has a retry wrapper.
 
 The retry wrapper will retry methods up to 50 times (with a 5 minute wait between each attempt).
 
-It will only retry the method when it runs into an error code in the following list: ['[ORA-01033](https://docs.oracle.com/en/error-help/db/ora-01033/?r=23ai)', '[DPY-6005](https://python-oracledb.readthedocs.io/en/latest/release_notes.html#id37)', '[DPY-4011](https://python-oracledb.readthedocs.io/en/latest/user_guide/troubleshooting.html#dpy-4011)]
+It will only retry the method when it runs into an error code in the following list: [['08001', '08004']](https://www.postgresql.org/docs/8.2/errcodes-appendix.html)
 
 These error codes are associated with Postgres shutting down/restarting/being unreachable.
 
