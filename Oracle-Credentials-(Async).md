@@ -1,19 +1,19 @@
-# OracleCredentialManager
+# AsyncOracleCredentialManager
 
-The OracleCredentialManager is a credential manager for the Oracle credentials used at Whitecap.
+The AsyncOracleCredentialManager is an async credential manager for the Oracle credentials used at Whitecap.
 
 It's initiated by passing along the PasswordState (the Vault) API key for the OracleDB credentials list.
 
 ```
-from wcp_library._credentials.oracle import OracleCredentialManager
+from wcp_library.async_credentials.oracle import AsyncOracleCredentialManager
 
-CredentialsManager = OracleCredentialManager(<API_KEY>)
+CredentialsManager = AsyncOracleCredentialManager(<API_KEY>)
 ```
 
 ## Methods
 ### get_credentials
 
-`def get_credentials(self, username: str) -> dict:`
+`async def get_credentials(self, username: str) -> dict:`
 
 Get credentials returns the credentials for the requested username (schema).
 
@@ -27,24 +27,24 @@ The return is a dictionary containing:
 * SID
 
 ```
-credentials = CredentialsManager.get_credentials(<oracle username>)
+credentials = await CredentialsManager.get_credentials(<oracle username>)
 ```
 
 ### update_credential
 
-`def update_credential(self, credentials_dict: dict) -> bool:`
+`async def update_credential(self, credentials_dict: dict) -> bool:`
 
 Update credentials is used to update existing entries in Password State (the Vault), with whatever is passed to the function.
 
 The return boolean is an indicator on successful update with the Vault. 
 
 ```
-existing_credentials = CredentialsManager.get_credentials(<oracle username>)
+existing_credentials = await CredentialsManager.get_credentials(<oracle username>)
 
 new_credentials = copy.deepcopy(existing_credentials)
 new_credentials['Password'] = "Test-Example"
 
-success_state = CredentialsManager.update_credential(new_credentials)
+success_state = await CredentialsManager.update_credential(new_credentials)
 
 if success_state == True:
     print("The password was successfully updated.")
@@ -54,7 +54,7 @@ else:
 
 ### new_credentials
 
-`def new_credentials(self, credentials_dict: dict) -> bool:`
+`async def new_credentials(self, credentials_dict: dict) -> bool:`
 
 New credentials creates a new password entry within Password State (the Vault)
 
@@ -65,19 +65,19 @@ The credentials_dict parameter is required to have the following key/value pairs
 * Port
 * Service or SID
 
-It's essentially easier to get an existing credential using [get_credential()](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Credentials-(Async)#get_credentials) and modifying it to contain the new passwords information.
+It's essentially easier to get an existing credential using [get_credential()](https://github.com/Whitecap-DNA/WCP-Library/wiki/_new#get_credentialsself-username-str---dict) and modifying it to contain the new passwords information.
 
 The return boolean is an indicator on successful entry with the Vault. 
 
 ```
-existing_credentials = CredentialsManager.get_credentials(<oracle username>)
+existing_credentials = await CredentialsManager.get_credentials(<oracle username>)
 
 new_credentials = copy.deepcopy(existing_credentials)
 new_credentials['UserName'] = "Test-User-Example"
 new_credentials['Password'] = "Test-Pass-Example"
 new_credentials['Notes'] = "This is a test connection for the wiki"
 
-success_state = CredentialsManager.new_credential(new_credentials)
+success_state = await CredentialsManager.new_credential(new_credentials)
 
 if success_state == True:
     print("The password was successfully saved in the Vault.")
