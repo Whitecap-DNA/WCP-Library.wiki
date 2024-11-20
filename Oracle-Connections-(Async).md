@@ -11,7 +11,10 @@ CredentialsManager = AsyncOracleCredentialManager(<API_KEY>)
 ```
 
 ## Methods
-### get_credentials(self, username: str) -> dict
+### get_credentials
+
+`async def get_credentials(self, username: str) -> dict:`
+
 Get credentials returns the credentials for the requested username (schema).
 
 The return is a dictionary containing:
@@ -27,7 +30,10 @@ The return is a dictionary containing:
 credentials = await CredentialsManager.get_credentials(<oracle username>)
 ```
 
-### update_credential(self, credentials_dict: dict) -> bool
+### update_credential
+
+async def update_credential(self, credentials_dict: dict) -> bool:
+
 Update credentials is used to update existing entries in Password State (the Vault), with whatever is passed to the function.
 
 The return boolean is an indicator on successful update with the Vault. 
@@ -46,7 +52,10 @@ else:
     print("The password update failed.")
 ```
 
-### new_credentials(self, credentials_dict: dict) -> bool
+### new_credentials
+
+`async def new_credentials(self, credentials_dict: dict) -> bool:`
+
 New credentials creates a new password entry within Password State (the Vault)
 
 The credentials_dict parameter is required to have the following key/value pairs:
