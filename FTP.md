@@ -20,7 +20,7 @@ from wcp_library.ftp.ftp import FTP
 from wcp_library.credentials.ftp import FTPCredentialsManager
 
 FTP_credential_manager = FTPCredentialsManager(<API_KEY>)
-FTP_credentials = FTP_credential_manager.get(host="ftp_host.com")
+FTP_credentials = FTP_credential_manager.get(host="ftp_host.com", username="test_user")
 
 FTP_connection = FTP(password_vault_dict=FTP_credentials)
 ```
@@ -129,7 +129,7 @@ from wcp_library.ftp.sftp import SFTP
 from wcp_library.credentials.ftp import FTPCredentialsManager
 
 FTP_credential_manager = FTPCredentialsManager(<API_KEY>)
-SFTP_credentials = FTP_credential_manager.get(host="ftp_host.com")
+SFTP_credentials = FTP_credential_manager.get(host="ftp_host.com", username="test_user")
 
 SFTP_connection = SFTP(password_vault_dict=SFTP_credentials)
 ```
