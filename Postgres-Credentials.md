@@ -84,3 +84,90 @@ if success_state == True:
 else:
     print("The password entry failed.")
 ```
+
+# AsyncPostgresCredentialManager
+
+The AsyncPostgresCredentialManageris an async credential manager for the Postgres credentials used at Whitecap.
+
+It's initiated by passing along the PasswordState (the Vault) API key for the PostgresDB credentials list.
+
+```
+from wcp_library.async_credentials.postgres import AsyncPostgresCredentialManager
+
+CredentialsManager = AsyncPostgresCredentialManager(<API_KEY>)
+```
+
+## Methods
+### get_credentials
+
+`async def get_credentials(self, username: str) -> dict:`
+
+Get credentials returns the credentials for the requested username (schema).
+
+The return is a dictionary containing:
+* PasswordID
+* UserName
+* Password
+* Host
+* Port
+* Service
+* SID
+
+```
+credentials = await CredentialsManager.get_credentials(<postgres username>)
+```
+
+### update_credential
+
+`async def update_credential(self, credentials_dict: dict) -> bool:`
+
+Update credentials is used to update existing entries in Password State (the Vault), with whatever is passed to the function.
+
+The return boolean is an indicator on successful update with the Vault. 
+
+```
+existing_credentials = await CredentialsManager.get_credentials(<postgres username>)
+
+new_credentials = copy.deepcopy(existing_credentials)
+new_credentials['Password'] = "Test-Example"
+
+success_state = await CredentialsManager.update_credential(new_credentials)
+
+if success_state == True:
+    print("The password was successfully updated.")
+else:
+    print("The password update failed.")
+```
+
+### new_credentials
+
+`async def new_credentials(self, credentials_dict: dict) -> bool:`
+
+New credentials creates a new password entry within Password State (the Vault)
+
+The credentials_dict parameter is required to have the following key/value pairs:
+* UserName
+* Password
+* Host
+* Port
+* Service or SID
+
+It's essentially easier to get an existing credential using [get_credential()](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Credentials#get_credentials-1) and modifying it to contain the new passwords information.
+
+The return boolean is an indicator on successful entry with the Vault. 
+
+```
+existing_credentials = await CredentialsManager.get_credentials(<postgres username>)
+
+new_credentials = copy.deepcopy(existing_credentials)
+new_credentials['UserName'] = "Test-User-Example"
+new_credentials['Password'] = "Test-Pass-Example"
+new_credentials['Notes'] = "This is a test connection for the wiki"
+
+success_state = await CredentialsManager.new_credential(new_credentials)
+
+if success_state == True:
+    print("The password was successfully saved in the Vault.")
+else:
+    print("The password entry failed.")
+```
