@@ -2,6 +2,8 @@
 
 FTP is a connection manager FTP connections used at Whitecap.
 
+This class uses [ftputil](https://ftputil.sschwarzer.net/) as it's backbone.
+
 It's initiated by passing along the host and optionally a port number (default is 21 is none is supplied), then calling login with the username and password.
 
 ```
