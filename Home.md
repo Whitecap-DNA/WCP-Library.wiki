@@ -10,7 +10,7 @@ Please see [this](https://github.com/Whitecap-DNA/WCP-Library/wiki/Common-Extra-
     1. API's (to-do)
     2. Oracle ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Credentials#oraclecredentialmanager), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Credentials#asyncoraclecredentialmanager))
     3. Postgres ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Credentials#postgrescredentialmanager), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Credentials#asyncpostgrescredentialmanager))
-    4. FTP ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/FTP-SFTP-Credentials#ftpcredentialmanager))
+    4. [FTP](https://github.com/Whitecap-DNA/WCP-Library/wiki/FTP-SFTP-Credentials#ftpcredentialmanager)
 2. SQL Interaction
     1. Oracle ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#oracleconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#asyncoracleconnection))
     2. Postgres ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#postgresconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#asyncpostgresconnection))
