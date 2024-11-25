@@ -7,7 +7,7 @@ It's initiated by passing along the PasswordState (the Vault) API key for the FT
 ```
 from wcp_library.credentials.ftp import FTPCredentialManager
 
-CredentialsManager = PostgresCredentialManager(<API_KEY>)
+CredentialsManager = FTPCredentialManager(<API_KEY>)
 ```
 
 ## Methods
