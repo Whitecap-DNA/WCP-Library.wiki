@@ -1,6 +1,6 @@
 # PostgresCredentialManager
 
-The PostgresCredentialManageris a credential manager for the Postgres credentials used at Whitecap.
+The PostgresCredentialManager is a credential manager for the Postgres credentials used at Whitecap.
 
 It's initiated by passing along the PasswordState (the Vault) API key for the PostgresDB credentials list.
 
