@@ -87,7 +87,7 @@ else:
 
 # AsyncPostgresCredentialManager
 
-The AsyncPostgresCredentialManageris an async credential manager for the Postgres credentials used at Whitecap.
+The AsyncPostgresCredentialManager is an async credential manager for the Postgres credentials used at Whitecap.
 
 It's initiated by passing along the PasswordState (the Vault) API key for the PostgresDB credentials list.
 
