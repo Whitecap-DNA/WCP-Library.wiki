@@ -3,6 +3,9 @@ Welcome to the WCP-Library wiki!
 This is a generic do-all library for common utilities used in WCAP development. 
 
 Subsections:
+
+Please see [this](https://github.com/Whitecap-DNA/WCP-Library/wiki/Common-Extra-Uses) first.
+
 1. Credential Management
     1. API's (to-do)
     2. Oracle ([Syncronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Credentials#oraclecredentialmanager), [Asyncronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Credentials#asyncoraclecredentialmanager))
