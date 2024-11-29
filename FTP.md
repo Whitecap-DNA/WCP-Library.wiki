@@ -1,3 +1,5 @@
+# FTP
+
 FTP is a connection manager FTP connections used at Whitecap.
 
 This class uses [ftputil](https://ftputil.sschwarzer.net/) as it's backbone.
