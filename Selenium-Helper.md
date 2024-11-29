@@ -1,0 +1,50 @@
+This portion of the library is a standardized selenium driver creator, it also offers helper functions that can be useful during development..
+
+This class uses [webdriver_manager](https://pypi.org/project/webdriver-manager/) as it's backbone for chrome drivers.
+
+It's initiated by passing along the optional arguments: headless (bool) and download_path (pathlib.Path) to the init.
+
+Headless will make the chrome instance headless (invisible), and the download path will set that chrome instances default download directory to whatever is specified.
+
+```
+from pathlib import Path
+
+from wcp_library.selenium_helper import SeleniumHelper
+
+selenium_helper = SeleniumDriver(headless=False, download_path=Path("./Downloads/"))
+selenium_driver = selenium_helper.driver
+```
+
+## Methods
+### find_button_by_text
+
+`def find_button_by_text(self, text: str) -> WebElement:`
+
+Finds a button WebElement using visible text.
+
+```
+button_element = selenium_helper.find_button_by_text("Test_Button")
+button_element.click()
+```
+
+### find_span_by_text
+
+`def find_span_by_text(self, text: str) -> WebElement:`
+
+Finds a span WebElement using visible text.
+
+```
+span_element = selenium_helper.find_span_by_text("Test_Span")
+```
+
+### wait_until_element_visible
+
+`def wait_until_element_visible(self, css_element: str, timeout: int = 30) -> None:`
+
+Waits for an element to load onto the page. This is often useful to slow down the program and prevent trying to create references to elements that don't yet exist.
+
+Requires input of a CSS element in string form. You can see more about those [here](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors)./
+
+```
+selenium_helper.wait_until_element_visible("div[class=test-group] a")
+```
