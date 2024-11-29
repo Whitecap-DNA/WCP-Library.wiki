@@ -14,3 +14,15 @@ from wcp_library import application_path
 download_dir = application_path / "downloads"
 download_dir.mkdir(parents=True, exist_ok=True)
 ```
+
+# divide_chunks
+
+Divide chunks is a simple function that divides and yields chunks of a list of a specified size. 
+
+```
+from wcp_library import divide_chunks
+
+example_list = ['item1', 'item2', ..., 'item999']
+for chunk in divide_chunks(list_obj=example_list, size=30)
+    # Do something
+```
