@@ -19,4 +19,4 @@ Please see [this](https://github.com/Whitecap-DNA/WCP-Library/wiki/Common-Extra-
     2. [SFTP](https://github.com/Whitecap-DNA/WCP-Library/wiki/FTP#sftp)
 4. [Emailing](https://github.com/Whitecap-DNA/WCP-Library/wiki/Emailing)
 5. [Logging](https://github.com/Whitecap-DNA/WCP-Library/wiki/Logging)
-6. Selenium Driver
+6. [Selenium Helper](https://github.com/Whitecap-DNA/WCP-Library/wiki/Selenium-Helper)
