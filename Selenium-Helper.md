@@ -43,7 +43,7 @@ span_element = selenium_helper.find_span_by_text("Test_Span")
 
 Waits for an element to load onto the page. This is often useful to slow down the program and prevent trying to create references to elements that don't yet exist.
 
-Requires input of a CSS element in string form. You can see more about those [here](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors)./
+Requires input of a CSS element in string form. You can see more about those [here](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors).
 
 ```
 selenium_helper.wait_until_element_visible("div[class=test-group] a")
