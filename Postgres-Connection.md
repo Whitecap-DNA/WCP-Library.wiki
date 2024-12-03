@@ -109,6 +109,27 @@ query = """INSERT INTO test_table (col_1, col_2) VALUES (:col_1, :col_2)"""
 PostgresConnection.execute_many(query=query, packed_data=export_dict)
 ```
 
+### remove_matching_data
+
+`def remove_matching_data(self, dfObj: pd.DataFrame, outputTableName: str, match_cols: list) -> None:`
+
+This function removes data from the table that matches the column entries in the DataFrame. 
+
+As an example, if the DataFrame has columns: UWI, DATE, DATA
+
+We can use this function along with match_cols [UWI, DATE] to remove entries in the table that have matching data pairs to that in the DataFrame.
+
+```
+import pandas as pd
+
+data = [{"col_1": "value_1", "col_2": "value_2"}, {"col_1": "value_3", "col_2": "value_4"}]
+data_df = pd.DataFrame(data)
+
+...
+
+PostgresConnection.remove_matching_data(dfObj=data_df, outputTableName="test_table", match_cols=['col_1'])
+```
+
 ### export_DF_to_warehouse
 
 `def export_DF_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
@@ -259,6 +280,27 @@ export_dict = dfObj.to_dict('records')
 query = """INSERT INTO test_table (col_1, col_2) VALUES (:col_1, :col_2)"""
 
 await PostgresConnection.execute_many(query=query, packed_data=export_dict)
+```
+
+### remove_matching_data
+
+`async def remove_matching_data(self, dfObj: pd.DataFrame, outputTableName: str, match_cols: list) -> None:`
+
+This function removes data from the table that matches the column entries in the DataFrame. 
+
+As an example, if the DataFrame has columns: UWI, DATE, DATA
+
+We can use this function along with match_cols [UWI, DATE] to remove entries in the table that have matching data pairs to that in the DataFrame.
+
+```
+import pandas as pd
+
+data = [{"col_1": "value_1", "col_2": "value_2"}, {"col_1": "value_3", "col_2": "value_4"}]
+data_df = pd.DataFrame(data)
+
+...
+
+await PostgresConnection.remove_matching_data(dfObj=data_df, outputTableName="test_table", match_cols=['col_1'])
 ```
 
 ### export_DF_to_warehouse
