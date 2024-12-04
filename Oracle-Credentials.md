@@ -92,7 +92,7 @@ The AsyncOracleCredentialManager is an async credential manager for the Oracle c
 It's initiated by passing along the PasswordState (the Vault) API key for the OracleDB credentials list.
 
 ```
-from wcp_library.async_credentials.oracle import AsyncOracleCredentialManager
+from wcp_library.credentials.oracle import AsyncOracleCredentialManager
 
 CredentialsManager = AsyncOracleCredentialManager(<API_KEY>)
 ```
