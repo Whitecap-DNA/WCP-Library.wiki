@@ -205,8 +205,8 @@ This must contain the key/value pairs:
 * Service or SID
 
 ```
-from wcp_library.async_credentials.Postgres import AsyncPostgresCredentialManager
-from wcp_library.async_sql.Postgres import AsyncPostgresConnection
+from wcp_library.credentials.Postgres import AsyncPostgresCredentialManager
+from wcp_library.sql.Postgres import AsyncPostgresConnection
 
 CredentialsManager = AsyncPostgresCredentialManager(<API_KEY>)
 credentials = await CredentialsManager.get_credentials(<Postgres username>)
