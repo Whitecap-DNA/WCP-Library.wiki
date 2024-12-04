@@ -205,8 +205,8 @@ This must contain the key/value pairs:
 * Service or SID
 
 ```
-from wcp_library.async_credentials.oracle import AsyncOracleCredentialManager
-from wcp_library.async_sql.oracle import AsyncOracleConnection
+from wcp_library.credentials.oracle import AsyncOracleCredentialManager
+from wcp_library.sql.oracle import AsyncOracleConnection
 
 CredentialsManager = AsyncOracleCredentialManager(<API_KEY>)
 credentials = await CredentialsManager.get_credentials(<oracle username>)
