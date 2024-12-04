@@ -92,7 +92,7 @@ The AsyncPostgresCredentialManager is an async credential manager for the Postgr
 It's initiated by passing along the PasswordState (the Vault) API key for the PostgresDB credentials list.
 
 ```
-from wcp_library.async_credentials.postgres import AsyncPostgresCredentialManager
+from wcp_library.credentials.postgres import AsyncPostgresCredentialManager
 
 CredentialsManager = AsyncPostgresCredentialManager(<API_KEY>)
 ```
