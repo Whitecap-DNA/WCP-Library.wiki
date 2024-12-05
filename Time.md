@@ -6,7 +6,6 @@ There are two different types of datetimes in python, one is time zone aware, th
 
 It's important to note, you can't compare an aware to a naïve time in python, it will raise errors.
 
-```
 
 ## Methods
 ### get_current_time
