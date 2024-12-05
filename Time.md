@@ -14,7 +14,7 @@ It's important to note, you can't compare an aware to a naïve time in python, i
 
 Gets the current time.
 
-Optionally, you can specify a time zone from [here](https://gist.github.com/heyalexej/8bf688fd67d7199be4a1682b3eec7568)
+Optionally, you can specify a time zone from [here](https://gist.github.com/heyalexej/8bf688fd67d7199be4a1682b3eec7568).
 
 ```
 from wcap_library.time import get_current_time
