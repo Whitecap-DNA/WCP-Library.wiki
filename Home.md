@@ -20,3 +20,4 @@ Please see [this](https://github.com/Whitecap-DNA/WCP-Library/wiki/Common-Extra-
 4. [Emailing](https://github.com/Whitecap-DNA/WCP-Library/wiki/Emailing)
 5. [Logging](https://github.com/Whitecap-DNA/WCP-Library/wiki/Logging)
 6. [Selenium Helper](https://github.com/Whitecap-DNA/WCP-Library/wiki/Selenium-Helper)
+7. [Time](https://github.com/Whitecap-DNA/WCP-Library/wiki/Time)
