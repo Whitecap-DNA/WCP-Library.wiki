@@ -19,7 +19,7 @@ Returns a task dictionary containing all the tasks with the specified task type.
 
 You can find the list of task types (here)[https://jsapi.apiary.io/apis/cloudrestapi/reference/job/list-of-tasks.html].
 
-The API endpoint documentation with expected return values is (here)[https://docs.informatica.com/integration-cloud/b2b-gateway/current-version/rest-api-reference/platform-rest-api-version-2-resources/tasks.html].
+The API endpoint documentation with expected return values is [here](https://docs.informatica.com/integration-cloud/b2b-gateway/current-version/rest-api-reference/platform-rest-api-version-2-resources/tasks.html).
 
 ```
 mtt_tasks = informatica_session.get_tasks("MTT")
@@ -71,7 +71,7 @@ job_end_time = informatica_session.wait_until_job_finished(job_id)
 
 Returns all of the connections inside the informatica instance. 
 
-The API endpoint documentation with expected return values is (here)[https://docs.informatica.com/integration-cloud/b2b-gateway/current-version/rest-api-reference/data-integration-rest-api/connections.html].
+The API endpoint documentation with expected return values is [here](https://docs.informatica.com/integration-cloud/b2b-gateway/current-version/rest-api-reference/data-integration-rest-api/connections.html).
 
 ```
 all_informatica_connections = informatica_session.get_connection_details()
@@ -83,7 +83,7 @@ all_informatica_connections = informatica_session.get_connection_details()
 
 Returns all of the mappings inside the informatica instance. 
 
-The API endpoint documentation with expected return values is (here)[https://docs.informatica.com/integration-cloud/b2b-gateway/current-version/rest-api-reference/data-integration-rest-api/mappings.html].
+The API endpoint documentation with expected return values is [here](https://docs.informatica.com/integration-cloud/b2b-gateway/current-version/rest-api-reference/data-integration-rest-api/mappings.html).
 
 ```
 all_informatica_connections = informatica_session.get_all_mapping_details()
@@ -95,7 +95,7 @@ all_informatica_connections = informatica_session.get_all_mapping_details()
 
 Returns the details of the specified mapping inside the informatica instance. 
 
-The API endpoint documentation with expected return values is (here)[https://docs.informatica.com/integration-cloud/b2b-gateway/current-version/rest-api-reference/data-integration-rest-api/mappings.html].
+The API endpoint documentation with expected return values is [here](https://docs.informatica.com/integration-cloud/b2b-gateway/current-version/rest-api-reference/data-integration-rest-api/mappings.html).
 
 ```
 all_informatica_connections = informatica_session.get_all_mapping_details()
