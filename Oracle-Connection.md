@@ -18,7 +18,7 @@ It will only retry the method when it runs into an error code in the following l
 These error codes are associated with Oracle shutting down/restarting/being unreachable.
 
 ## Methods
-### set_user
+### - set_user
 
 `def set_user(self, credentials_dict: dict) -> None:`
 
@@ -42,7 +42,7 @@ OracleConnection = OracleConnection()
 OracleConnection.set_user(credentials)
 ```
 
-### execute
+### - execute
 
 `def execute(self, query: str) -> None:`
 
@@ -52,7 +52,7 @@ Executes the parameter query.
 OracleConnection.execute(query='Test_Query_With_No_Return')
 ```
 
-### safe_execute
+### - safe_execute
 
 `def safe_execute(self, query: str, packed_values: dict) -> None:`
 
@@ -67,7 +67,7 @@ values = {test: 1}
 OracleConnection.execute(query=query, packed_values=values)
 ```
 
-### execute_multiple
+### - execute_multiple
 
 `def execute_multiple(self, queries: list[list[str, dict]]) -> None:`
 
@@ -85,7 +85,7 @@ queries = [[query_1, values_1], [query_2, values_2]]
 OracleConnection.execute_multiple(queries=queries)
 ```
 
-### execute_many
+### - execute_many
 
 `def execute_multiple(self, queries: list[list[str, dict]]) -> None:`
 
@@ -109,7 +109,7 @@ query = """INSERT INTO test_table (col_1, col_2) VALUES (:col_1, :col_2)"""
 OracleConnection.execute_many(query=query, packed_data=export_dict)
 ```
 
-### remove_matching_data
+### - remove_matching_data
 
 `def remove_matching_data(self, dfObj: pd.DataFrame, outputTableName: str, match_cols: list) -> None:`
 
@@ -130,7 +130,7 @@ data_df = pd.DataFrame(data)
 OracleConnection.remove_matching_data(dfObj=data_df, outputTableName="test_table", match_cols=['col_1'])
 ```
 
-### export_DF_to_warehouse
+### - export_DF_to_warehouse
 
 `def export_DF_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
 
@@ -151,7 +151,7 @@ data_df = pd.DataFrame(data)
 OracleConnection.export_DF_to_warehouse(dfObj=data_df, outputTableName="test_table", columns=data_df.columns, remove_nan=True)
 ```
 
-### truncate_table
+### - truncate_table
 
 `def truncate_table(self, tableName: str) -> None:`
 
@@ -161,7 +161,7 @@ Simple method to truncate a table. Accepts a table name as a parameter.
 OracleConnection.truncate_table(tableName="test_table")
 ```
 
-### empty_table
+### - empty_table
 
 `def empty_table(self, tableName: str) -> None:`
 
@@ -191,7 +191,7 @@ It will only retry the method when it runs into an error code in the following l
 These error codes are associated with Oracle shutting down/restarting/being unreachable.
 
 ## Methods
-### set_user
+### - set_user
 
 `async def set_user(self, credentials_dict: dict) -> None:`
 
@@ -215,7 +215,7 @@ OracleConnection = AsyncOracleConnection()
 await OracleConnection.set_user(credentials)
 ```
 
-### execute
+### - execute
 
 `async def execute(self, query: str) -> None:`
 
@@ -225,7 +225,7 @@ Executes the parameter query.
 await OracleConnection.execute(query='Test_Query_With_No_Return')
 ```
 
-### safe_execute
+### - safe_execute
 
 `async def safe_execute(self, query: str, packed_values: dict) -> None:`
 
@@ -240,7 +240,7 @@ values = {test: 1}
 await OracleConnection.execute(query=query, packed_values=values)
 ```
 
-### execute_multiple
+### - execute_multiple
 
 `async def execute_multiple(self, queries: list[list[str, dict]]) -> None:`
 
@@ -258,7 +258,7 @@ queries = [[query_1, values_1], [query_2, values_2]]
 await OracleConnection.execute_multiple(queries=queries)
 ```
 
-### execute_many
+### - execute_many
 
 `async def execute_multiple(self, queries: list[list[str, dict]]) -> None:`
 
@@ -282,7 +282,7 @@ query = """INSERT INTO test_table (col_1, col_2) VALUES (:col_1, :col_2)"""
 await OracleConnection.execute_many(query=query, packed_data=export_dict)
 ```
 
-### remove_matching_data
+### - remove_matching_data
 
 `async def remove_matching_data(self, dfObj: pd.DataFrame, outputTableName: str, match_cols: list) -> None:`
 
@@ -303,7 +303,7 @@ data_df = pd.DataFrame(data)
 await OracleConnection.remove_matching_data(dfObj=data_df, outputTableName="test_table", match_cols=['col_1'])
 ```
 
-### export_DF_to_warehouse
+### - export_DF_to_warehouse
 
 `async def export_DF_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
 
@@ -324,7 +324,7 @@ data_df = pd.DataFrame(data)
 await OracleConnection.export_DF_to_warehouse(dfObj=data_df, outputTableName="test_table", columns=data_df.columns, remove_nan=True)
 ```
 
-### truncate_table
+### - truncate_table
 
 `async def truncate_table(self, tableName: str) -> None:`
 
@@ -334,7 +334,7 @@ Simple method to truncate a table. Accepts a table name as a parameter.
 await OracleConnection.truncate_table(tableName="test_table")
 ```
 
-### empty_table
+### - empty_table
 
 `async def empty_table(self, tableName: str) -> None:`
 
