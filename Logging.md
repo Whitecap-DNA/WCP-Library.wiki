@@ -3,7 +3,7 @@
 This is the do-all log manager for WCAP development
 
 ## Methods
-### - create_log
+### create_log
 
 ```
 def create_log(file_level: int, console_level: int, iterations: int, project_name: str, mode: str = "w",
