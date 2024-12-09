@@ -16,7 +16,7 @@ selenium_driver = selenium_helper.driver
 ```
 
 ## Methods
-### find_button_by_text
+### - find_button_by_text
 
 `def find_button_by_text(self, text: str) -> WebElement:`
 
@@ -27,7 +27,7 @@ button_element = selenium_helper.find_button_by_text("Test_Button")
 button_element.click()
 ```
 
-### find_span_by_text
+### - find_span_by_text
 
 `def find_span_by_text(self, text: str) -> WebElement:`
 
@@ -37,7 +37,7 @@ Finds a span WebElement using visible text.
 span_element = selenium_helper.find_span_by_text("Test_Span")
 ```
 
-### wait_until_element_visible
+### - wait_until_element_visible
 
 `def wait_until_element_visible(self, css_element: str, timeout: int = 30) -> None:`
 
@@ -49,7 +49,7 @@ Requires input of a CSS element in string form. You can see more about those [he
 selenium_helper.wait_until_element_visible("div[class=test-group] a")
 ```
 
-### wait_until_clickable
+### - wait_until_clickable
 
 `def wait_until_element_visible(self, css_element: str, timeout: int = 30) -> None:`
 
