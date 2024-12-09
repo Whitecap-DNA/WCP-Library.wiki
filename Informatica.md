@@ -11,7 +11,7 @@ informatica_session = InformaticaSession("Example-User", "Example-Pass")
 ```
 
 ## Methods
-### - get_tasks
+### get_tasks
 
 `def get_tasks(self, task_type: str) -> dict:`
 
@@ -25,7 +25,7 @@ The API endpoint documentation with expected return values is [here](https://doc
 mtt_tasks = informatica_session.get_tasks("MTT")
 ```
 
-### - get_task_id
+### get_task_id
 
 `def get_task_id(self, task_name: str, task_type: str) -> str:`
 
@@ -35,7 +35,7 @@ This function piggy-backs off get_tasks() to find the associated taskId.
 mtt_task_id = informatica_session.get_task_id("Test-Task", "MTT")
 ```
 
-### - is_task_running
+### is_task_running
 
 `def is_task_running(self, task_id: str) -> tuple[bool, datetime]:`
 
@@ -45,7 +45,7 @@ Determines whether or not a task is running based off it's taskId. It returns a 
 is_running, start_time = informatica_session.is_task_running(mtt_task_id)
 ```
 
-### - run_job
+### run_job
 
 `def run_job(self, task_id: str, task_type: str) -> str:`
 
@@ -55,7 +55,7 @@ Initiates a job to run on the informatica instance, returns the job's jobId.
 job_id = informatica_session.run_job(mtt_task_id, "MTT")
 ```
 
-### - wait_until_job_finished
+### wait_until_job_finished
 
 `def wait_until_job_finish(self, run_id: str) -> datetime:`
 
@@ -65,7 +65,7 @@ Waits for the informatica job to finish running, and returns it's end time.
 job_end_time = informatica_session.wait_until_job_finished(job_id)
 ```
 
-### - get_connection_details
+### get_connection_details
 
 `def get_connection_details(self) -> dict:`
 
@@ -77,7 +77,7 @@ The API endpoint documentation with expected return values is [here](https://doc
 all_informatica_connections = informatica_session.get_connection_details()
 ```
 
-### - get_all_mapping_details
+### get_all_mapping_details
 
 `def get_all_mapping_details(self) -> dict:`
 
@@ -89,7 +89,7 @@ The API endpoint documentation with expected return values is [here](https://doc
 all_informatica_connections = informatica_session.get_all_mapping_details()
 ```
 
-### - get_mapping_details
+### get_mapping_details
 
 `def get_mapping_details(self, mapping_id: str) -> dict:`
 
