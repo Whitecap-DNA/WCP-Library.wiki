@@ -11,7 +11,7 @@ CredentialsManager = OracleCredentialManager(<API_KEY>)
 ```
 
 ## Methods
-### get_credentials
+### - get_credentials
 
 `def get_credentials(self, username: str) -> dict:`
 
@@ -30,7 +30,7 @@ The return is a dictionary containing:
 credentials = CredentialsManager.get_credentials(<oracle username>)
 ```
 
-### update_credential
+### - update_credential
 
 `def update_credential(self, credentials_dict: dict) -> bool:`
 
@@ -52,7 +52,7 @@ else:
     print("The password update failed.")
 ```
 
-### new_credentials
+### - new_credentials
 
 `def new_credentials(self, credentials_dict: dict) -> bool:`
 
@@ -98,7 +98,7 @@ CredentialsManager = AsyncOracleCredentialManager(<API_KEY>)
 ```
 
 ## Methods
-### get_credentials
+### - get_credentials
 
 `async def get_credentials(self, username: str) -> dict:`
 
@@ -117,7 +117,7 @@ The return is a dictionary containing:
 credentials = await CredentialsManager.get_credentials(<oracle username>)
 ```
 
-### update_credential
+### - update_credential
 
 `async def update_credential(self, credentials_dict: dict) -> bool:`
 
@@ -139,7 +139,7 @@ else:
     print("The password update failed.")
 ```
 
-### new_credentials
+### - new_credentials
 
 `async def new_credentials(self, credentials_dict: dict) -> bool:`
 
