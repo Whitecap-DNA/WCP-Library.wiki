@@ -11,7 +11,7 @@ CredentialsManager = FTPCredentialManager(<API_KEY>)
 ```
 
 ## Methods
-### - get_credentials
+### get_credentials
 
 `def get_credentials(self, username: str) -> dict:`
 
@@ -29,7 +29,7 @@ The return is a dictionary containing:
 credentials = CredentialsManager.get_credentials(<ftp username>)
 ```
 
-### - update_credential
+### update_credential
 
 `def update_credential(self, credentials_dict: dict) -> bool:`
 
@@ -51,7 +51,7 @@ else:
     print("The password update failed.")
 ```
 
-### - new_credentials
+### new_credentials
 
 `def new_credentials(self, credentials_dict: dict) -> bool:`
 
