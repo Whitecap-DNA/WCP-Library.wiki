@@ -1,10 +1,10 @@
 # Expected Dictionaries
 
 The following dictionary is what is expected from/for:
-* get_credentials         (**return** value)
-* get_credential_from_id  (**return** value)
-* update_credential       (**parameter** value)
-* new_credentials         (**parameter** value)
+* **Return value** from: get_credentials
+* **Return value** from: get_credential_from_id
+* **Parameter** value for: update_credential
+* **Parameter** value for: new_credentials
 
 ## API
 
