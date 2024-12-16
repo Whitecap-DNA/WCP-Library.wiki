@@ -97,7 +97,7 @@ New credentials creates a new password entry within Password State (the Vault)
 
 The credentials_dict [parameter](https://github.com/Whitecap-DNA/WCP-Library/wiki/Credentials-%E2%80%90-Expected-Dictionaries) is required.
 
-It's essentially easier to get an existing credential using [get_credential()](https://github.com/Whitecap-DNA/WCP-Library/wiki/Credentials-%E2%80%90-Synchronous#get_credentials) and modifying it to contain the new passwords information.
+It's essentially easier to get an existing credential using [get_credential()](https://github.com/Whitecap-DNA/WCP-Library/wiki/Credentials-%E2%80%90-Asynchronous#get_credentials) and modifying it to contain the new passwords information.
 
 The return boolean is an indicator on successful entry with the Vault. 
 
