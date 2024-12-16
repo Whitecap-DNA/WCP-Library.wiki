@@ -8,9 +8,10 @@ Please see [this](https://github.com/Whitecap-DNA/WCP-Library/wiki/%23Extra-Uses
 
 1. Credential Management ([Sync](https://github.com/Whitecap-DNA/WCP-Library/wiki/Credentials-%E2%80%90-Synchronous), [Async](https://github.com/Whitecap-DNA/WCP-Library/wiki/Credentials-%E2%80%90-Asynchronous))
     1. API's
-    2. Oracle
-    3. Postgres
-    4. FTP
+    2. FTP
+    3. Internet
+    4. Oracle
+    5. Postgres
 2. SQL Interaction
     1. Oracle ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#oracleconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#asyncoracleconnection))
     2. Postgres ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#postgresconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#asyncpostgresconnection))
