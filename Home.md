@@ -4,13 +4,13 @@ This is a generic do-all library for common utilities used in WCAP development.
 
 Subsections:
 
-Please see [this](https://github.com/Whitecap-DNA/WCP-Library/wiki/Common-Extra-Uses) first for common extraneous uses.
+Please see [this](https://github.com/Whitecap-DNA/WCP-Library/wiki/%23Extra-Uses) first for common extraneous uses.
 
-1. Credential Management
-    1. API's (to-do)
-    2. Oracle ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Credentials#oraclecredentialmanager), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Credentials#asyncoraclecredentialmanager))
-    3. Postgres ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Credentials#postgrescredentialmanager), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Credentials#asyncpostgrescredentialmanager))
-    4. [FTP](https://github.com/Whitecap-DNA/WCP-Library/wiki/FTP-SFTP-Credentials#ftpcredentialmanager)
+1. Credential Management ([Sync](https://github.com/Whitecap-DNA/WCP-Library/wiki/Credentials-%E2%80%90-Synchronous), [Async](https://github.com/Whitecap-DNA/WCP-Library/wiki/Credentials-%E2%80%90-Asynchronous))
+    1. API's
+    2. Oracle
+    3. Postgres
+    4. FTP
 2. SQL Interaction
     1. Oracle ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#oracleconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#asyncoracleconnection))
     2. Postgres ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#postgresconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#asyncpostgresconnection))
