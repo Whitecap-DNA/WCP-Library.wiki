@@ -14,7 +14,7 @@ from wcp_library.credentials.api import AsyncAPICredentialManager
 CredentialsManager = AsyncAPICredentialManager(<API_KEY>)
 ```
 
-## FTP/SFTP
+### FTP/SFTP
 
 ```
 from wcp_library.credentials.ftp import AsyncFTPCredentialManager
@@ -22,7 +22,7 @@ from wcp_library.credentials.ftp import AsyncFTPCredentialManager
 CredentialsManager = AsyncFTPCredentialManager(<API_KEY>)
 ```
 
-## Internet
+### Internet
 
 ```
 from wcp_library.credentials.internet import AsyncInternetCredentialManager
@@ -30,7 +30,7 @@ from wcp_library.credentials.internet import AsyncInternetCredentialManager
 CredentialsManager = AsyncInternetCredentialManager(<API_KEY>)
 ```
 
-## Oracle
+### Oracle
 
 ```
 from wcp_library.credentials.oracle import AsyncOracleCredentialManager
@@ -38,7 +38,7 @@ from wcp_library.credentials.oracle import AsyncOracleCredentialManager
 CredentialsManager = AsyncOracleCredentialManager(<API_KEY>)
 ```
 
-## Postgres
+### Postgres
 
 ```
 from wcp_library.credentials.postgres import AsyncPostgresCredentialManager
