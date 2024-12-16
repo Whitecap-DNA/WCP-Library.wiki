@@ -14,11 +14,11 @@ Please see [this](https://github.com/Whitecap-DNA/WCP-Library/wiki/%23Extra-Uses
     5. Postgres
 2. SQL Interaction
     1. Oracle ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Connection-%E2%80%90-Oracle#oracleconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Connection-%E2%80%90-Oracle#asyncoracleconnection))
-    2. Postgres ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#postgresconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#asyncpostgresconnection))
+    2. Postgres ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Connection-%E2%80%90-Postgres#postgresconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Connection-%E2%80%90-Postgres#asyncpostgresconnection))
 3. FTP Interaction
-    1. [FTP](https://github.com/Whitecap-DNA/WCP-Library/wiki/FTP#ftp)
-    2. [SFTP](https://github.com/Whitecap-DNA/WCP-Library/wiki/FTP#sftp)
-4. [Emailing](https://github.com/Whitecap-DNA/WCP-Library/wiki/Emailing)
+    1. [FTP](https://github.com/Whitecap-DNA/WCP-Library/wiki/Connection-%E2%80%90-FTP#ftp)
+    2. [SFTP](https://github.com/Whitecap-DNA/WCP-Library/wiki/Connection-%E2%80%90-FTP#sftp)
+4. [Emailing](https://github.com/Whitecap-DNA/WCP-Library/wiki/Helper-%E2%80%90-Emailing#emailing)
 5. [Informatica](https://github.com/Whitecap-DNA/WCP-Library/wiki/Informatica)
 6. [Logging](https://github.com/Whitecap-DNA/WCP-Library/wiki/Logging)
 7. [Selenium Helper](https://github.com/Whitecap-DNA/WCP-Library/wiki/Selenium-Helper)
