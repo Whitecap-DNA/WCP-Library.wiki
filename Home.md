@@ -13,7 +13,7 @@ Please see [this](https://github.com/Whitecap-DNA/WCP-Library/wiki/%23Extra-Uses
     4. Oracle
     5. Postgres
 2. SQL Interaction
-    1. Oracle ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#oracleconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#asyncoracleconnection))
+    1. Oracle ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Connection-%E2%80%90-Oracle#oracleconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Connection-%E2%80%90-Oracle#asyncoracleconnection))
     2. Postgres ([Synchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#postgresconnection), [Asynchronous](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#asyncpostgresconnection))
 3. FTP Interaction
     1. [FTP](https://github.com/Whitecap-DNA/WCP-Library/wiki/FTP#ftp)
