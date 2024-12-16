@@ -29,6 +29,24 @@ The return is a dictionary containing:
 credentials = CredentialsManager.get_credentials(<ftp username>)
 ```
 
+### get_crednetial_from_id
+
+`def get_credential_from_id(self, password_id: int) -> dict:`
+
+Get credentials returns the credentials for the requested password ID.
+
+The return is a dictionary containing:
+* PasswordID
+* UserName
+* Password
+* Host
+* Port
+* FTP/SFTP (indicator on which the service is)
+
+```
+credentials = CredentialsManager.get_credentials_by_id(<passwordID>)
+```
+
 ### update_credential
 
 `def update_credential(self, credentials_dict: dict) -> bool:`
