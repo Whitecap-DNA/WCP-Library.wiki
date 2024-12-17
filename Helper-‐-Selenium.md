@@ -43,7 +43,7 @@ span_element = selenium_helper.find_span_by_text("Test_Span")
 
 Waits for an element to load onto the page. This is often useful to slow down the program and prevent trying to create references to elements that don't yet exist.
 
-Requires input of either a [CSS element](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors) or [Link Text] (https://selenium-python.readthedocs.io/locating-elements.html#locating-hyperlinks-by-link-text).
+Requires input of either a [CSS element](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors) or [Link Text](https://selenium-python.readthedocs.io/locating-elements.html#locating-hyperlinks-by-link-text).
 
 ```
 selenium_helper.wait_until_element_visible("div[class=test-group] a")
@@ -55,7 +55,7 @@ selenium_helper.wait_until_element_visible("div[class=test-group] a")
 
 Waits for an element on the page to be clickable.
 
-Requires input of either a [CSS element](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors) or [Link Text] (https://selenium-python.readthedocs.io/locating-elements.html#locating-hyperlinks-by-link-text).
+Requires input of either a [CSS element](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors) or [Link Text](https://selenium-python.readthedocs.io/locating-elements.html#locating-hyperlinks-by-link-text).
 
 ```
 selenium_helper.wait_until_clickable("div[class=test-group] a")
