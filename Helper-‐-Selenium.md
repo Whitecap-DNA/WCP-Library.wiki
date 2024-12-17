@@ -39,11 +39,11 @@ span_element = selenium_helper.find_span_by_text("Test_Span")
 
 ### wait_until_element_visible
 
-`def wait_until_element_visible(self, css_element: str, timeout: int = 30) -> None:`
+`def wait_until_element_visible(self, css_element: Optional[str] = None, link_text: Optional[str] = None, timeout: int = 30) -> None:`
 
 Waits for an element to load onto the page. This is often useful to slow down the program and prevent trying to create references to elements that don't yet exist.
 
-Requires input of a CSS element in string form. You can see more about those [here](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors).
+Requires input of either a [CSS element](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors) or [Link Text] (https://selenium-python.readthedocs.io/locating-elements.html#locating-hyperlinks-by-link-text).
 
 ```
 selenium_helper.wait_until_element_visible("div[class=test-group] a")
@@ -51,11 +51,11 @@ selenium_helper.wait_until_element_visible("div[class=test-group] a")
 
 ### wait_until_clickable
 
-`def wait_until_element_visible(self, css_element: str, timeout: int = 30) -> None:`
+`def wait_until_clickable(self, css_element: Optional[str] = None, link_text: Optional[str] = None, timeout: int = 30) -> None:`
 
 Waits for an element on the page to be clickable.
 
-Requires input of a CSS element in string form. You can see more about those [here](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors).
+Requires input of either a [CSS element](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors) or [Link Text] (https://selenium-python.readthedocs.io/locating-elements.html#locating-hyperlinks-by-link-text).
 
 ```
 selenium_helper.wait_until_clickable("div[class=test-group] a")
