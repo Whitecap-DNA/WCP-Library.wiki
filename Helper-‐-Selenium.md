@@ -46,7 +46,7 @@ Waits for an element to load onto the page. This is often useful to slow down th
 Requires input of either a [CSS element](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors) or [Link Text](https://selenium-python.readthedocs.io/locating-elements.html#locating-hyperlinks-by-link-text).
 
 ```
-selenium_helper.wait_until_element_visible("div[class=test-group] a")
+selenium_helper.wait_until_element_visible(css_element="div[class=test-group] a")
 ```
 
 ### wait_until_clickable
@@ -58,5 +58,5 @@ Waits for an element on the page to be clickable.
 Requires input of either a [CSS element](https://selenium-python.readthedocs.io/locating-elements.html#locating-elements-by-css-selectors) or [Link Text](https://selenium-python.readthedocs.io/locating-elements.html#locating-hyperlinks-by-link-text).
 
 ```
-selenium_helper.wait_until_clickable("div[class=test-group] a")
+selenium_helper.wait_until_clickable(css_element="div[class=test-group] a")
 ```
