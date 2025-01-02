@@ -32,7 +32,12 @@ This must contain the key/value pairs:
 * Service or SID
 
 ### Installation
+Install to your project
+```
 pip install WCP-Library
+```
+
+Within the file:
 ```
 from wcp_library.credentials.postgres import PostgresCredentialManager
 from wcp_library.sql.postgres import PostgresConnection
