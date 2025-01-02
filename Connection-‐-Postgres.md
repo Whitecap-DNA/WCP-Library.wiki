@@ -31,9 +31,11 @@ This must contain the key/value pairs:
 * Port
 * Service or SID
 
+### Installation
+pip install WCP-Library
 ```
-from wcp_library.credentials.Postgres import PostgresCredentialManager
-from wcp_library.sql.Postgres import PostgresConnection
+from wcp_library.credentials.postgres import PostgresCredentialManager
+from wcp_library.sql.postgres import PostgresConnection
 
 CredentialsManager = PostgresCredentialManager(<API_KEY>)
 credentials = CredentialsManager.get_credentials(<Postgres username>)
