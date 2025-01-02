@@ -32,7 +32,7 @@ This must contain the key/value pairs:
 * Service or SID
 
 ### Installation
-Install to your project
+Install to your project:
 ```
 pip install WCP-Library
 ```
