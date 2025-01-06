@@ -116,6 +116,17 @@ query = """INSERT INTO test_table (col_1, col_2) VALUES (:col_1, :col_2)"""
 PostgresConnection.execute_many(query=query, packed_data=export_dict)
 ```
 
+### fetch_data
+
+`def fetch_data(self, query: SQL | str, packed_data=None) -> list[tuple]:`
+
+Executes query, and returns the result
+
+```
+query = <SQL Query Object>
+result = PostgresConnection.fetch_data(query)
+```
+
 ### remove_matching_data
 
 `def remove_matching_data(self, dfObj: pd.DataFrame, outputTableName: str, match_cols: list) -> None:`
@@ -287,6 +298,17 @@ export_dict = dfObj.to_dict('records')
 query = """INSERT INTO test_table (col_1, col_2) VALUES (:col_1, :col_2)"""
 
 await PostgresConnection.execute_many(query=query, packed_data=export_dict)
+```
+
+### fetch_data
+
+`async def fetch_data(self, query: SQL | str, packed_data=None) -> list[tuple]:`
+
+Executes query, and returns the result
+
+```
+query = <SQL Query Object>
+result = await PostgresConnection.fetch_data(query)
 ```
 
 ### remove_matching_data
