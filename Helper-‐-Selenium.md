@@ -1,6 +1,6 @@
 This portion of the library is a standardized selenium driver creator, it also offers helper functions that can be useful during development..
 
-This class uses [webdriver_manager](https://pypi.org/project/webdriver-manager/) as it's backbone for chrome drivers.
+This class uses [webdriver_manager](https://pypi.org/project/webdriver-manager/) as it's backbone for chrome drivers. Alternatively, it uses [get-gecko-driver](https://pypi.org/project/get-gecko-driver/) as the backbone for firefox drivers.
 
 It's initiated by passing along the optional arguments: headless (bool) and download_path (pathlib.Path) to the init.
 
@@ -9,9 +9,18 @@ Headless will make the chrome instance headless (invisible), and the download pa
 ```
 from pathlib import Path
 
-from wcp_library.selenium_helper import SeleniumHelper
+from wcp_library.selenium.selenium_helper import ChromeSeleniumHelper
 
-selenium_helper = SeleniumDriver(headless=False, download_path=Path("./Downloads/"))
+selenium_helper = ChromeSeleniumHelper(headless=False, download_path=Path("./Downloads/"))
+selenium_driver = selenium_helper.driver
+```
+or
+```
+from pathlib import Path
+
+from wcp_library.selenium.selenium_helper import FirefoxSeleniumHelper
+
+selenium_helper = FirefoxSeleniumHelper(headless=False, download_path=Path("./Downloads/"))
 selenium_driver = selenium_helper.driver
 ```
 
