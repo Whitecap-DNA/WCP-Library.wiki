@@ -57,14 +57,14 @@ Get credentials [returns](https://github.com/Whitecap-DNA/WCP-Library/wiki/Crede
 credentials = await CredentialsManager.get_credentials(<username>)
 ```
 
-### get_credentials_by_id
+### get_credential_from_id
 
 `async def get_credential_by_id(self, password_id: int) -> dict:`
 
 Get credentials [returns](https://github.com/Whitecap-DNA/WCP-Library/wiki/Credentials-%E2%80%90-Expected-Dictionaries) the credentials for the requested passwordID.
 
 ```
-credentials = await CredentialsManager.get_credentials_by_id(<passwordID>)
+credentials = await CredentialsManager.get_credential_from_id(<passwordID>)
 ```
 
 ### update_credential
