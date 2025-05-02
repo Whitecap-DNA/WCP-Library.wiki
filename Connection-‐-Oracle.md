@@ -38,8 +38,8 @@ from wcp_library.sql.oracle import OracleConnection
 CredentialsManager = OracleCredentialManager(<API_KEY>)
 credentials = CredentialsManager.get_credentials(<oracle username>)
 
-OracleConnection = OracleConnection()
-OracleConnection.set_user(credentials)
+Oracle_Connection = OracleConnection()
+Oracle_Connection.set_user(credentials)
 ```
 
 ### execute
