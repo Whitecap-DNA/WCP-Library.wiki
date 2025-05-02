@@ -45,8 +45,8 @@ from wcp_library.sql.postgres import PostgresConnection
 CredentialsManager = PostgresCredentialManager(<API_KEY>)
 credentials = CredentialsManager.get_credentials(<Postgres username>)
 
-PostgresConnection = PostgresConnection()
-PostgresConnection.set_user(credentials)
+Postgres_Connection = PostgresConnection()
+Postgres_Connection.set_user(credentials)
 ```
 
 ### execute
