@@ -33,7 +33,22 @@ import logging
 
 from wcp_library.logging import create_log
 
+logger = logging.getLogger(__name__)
+
 ...
 
 create_log(file_level=logging.DEBUG, console_level=logging.INFO, iterations=3, project_name="Test")
 ```
+
+
+`logger = logging.getLogger(__name__)` should be included just below imports in any python file where logging takes place. 
+
+After that logger can be used as expected:
+
+`logger.info("Test info log")`
+
+`logger.error("Test error log")`
+
+`logger.debug("Test debug log)`
+
+etc
