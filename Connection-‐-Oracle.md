@@ -4,7 +4,9 @@ The OracleConnection is a connection manager for oracle.
 
 It's initiated by calling it, and then calling it's set user method.
 
-Optionally, you can pass it two integers: max_connections and min_connections
+Optionally, you can pass it a bool and two integers: use_pool, max_connections and min_connections
+
+Passing these arguments (specifically if use_pool is True) it'll use a connection pool instead of a singular pool.
 
 ***
 
@@ -188,7 +190,9 @@ The AsyncOracleConnection is an async connection manager for oracle.
 
 It's initiated by calling it, and then calling it's set user method.
 
-Optionally, you can pass it two integers: max_connections and min_connections
+Optionally, you can pass it a bool and two integers: use_pool, max_connections and min_connections
+
+Passing these arguments (specifically if use_pool is True) it'll use a connection pool instead of a singular pool.
 
 ***
 
