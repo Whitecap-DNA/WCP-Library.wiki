@@ -38,33 +38,31 @@ with Browser(Firefox, options) as driver:
 
 ## Available Browser Options
 
-| Browser      | Description                               | JSON Configuration                                | Possible Permutations                      |
-| ------------ | ----------------------------------------- | ------------------------------------------------- | ------------------------------------------ |
+| Browser      | Description                               | JSON Configuration                              | Possible Permutations                      |
+| ------------ | ----------------------------------------- | ----------------------------------------------- | ------------------------------------------ |
 | All Browsers | Set browser timeouts (in ms)              | `{"timeouts": {"implicit": 5000, ...}}`         | implicit, pageLoad, script                 |
-| All Browsers | Name of the browser (e.g., 'chrome', ...) | `{"browserName": "chrome"}`                     | chrome, firefox, edge, safari              |
+| All Browsers | Name of the browser                       | `{"browserName": "chrome"}`                     | chrome, firefox, edge, safari              |
 | All Browsers | Specific version of the browser to use.   | `{"browserVersion": "latest"}`                  | latest, 91.0, 90.0                         |
 | All Browsers | OS platform (e.g., 'Windows 10', 'Linux') | `{"platformName": "Windows 10"}`                | Windows 10, Linux, macOS                   |
 | All Browsers | Strategy for page loads: normal, eager... | `{"pageLoadStrategy": "normal"}`                | normal, eager, none                        |
 | All Browsers | Accept self-signed or invalid certs       | `{"acceptInsecureCerts": true}`                 | true, false                                |
+| All Browsers | Set path to browser binary                | `{"binary": "/path/to/biary"}`                  | /path/to/binary                            |
 | Firefox      | Set download folder list                  | `{"prefs": {"browser.download.folderList": 2}}` | 1(Download folder), 2(User set directory)  |
 | Firefox      | Set download directory                    | `{"prefs": {"browser.download.dir": "/tmp"}}`   | /tmp                                       |
 | Firefox      | Run Firefox in headless mode              | `{"args": ["-headless"]}`                       | -headless                                  |
 | Firefox      | Set Firefox log level                     | `{"log": {"level": "trace"}}`                   | trace, debug, info, warn, error            |
 | Firefox      | Set Firefox profile                       | `{"profile": "/path/to/profile"}`               | /path/to/profile                           |
-| Firefox      | Set path to Firefox binary                | `{"binary": "/path/to/firefox"}`                | /path/to/firefox                           |
 | Firefox      | Launch in private browsing mode           | `{"args": ["-private"]}`                        | -private                                   |
-| Chrome       | Run browser in headless mode              | `{"args": ["--headless"]}`                      | --headless                                 |
 | Chrome       | Disable GPU acceleration                  | `{"args": ["--disable-gpu"]}`                   | --disable-gpu                              |
 | Chrome       | Set experimental options                  | `{"prefs": {"download.default_directory":...}}` | profile.default_content_settings.popups... |
-| Chrome       | Set path to Chrome binary                 | `{"binary": "/path/to/chrome"}`                 | /path/to/chrome                            |
 | Chrome       | Set Chrome extensions                     | `{"extensions": ["/path/to/extension"]}`        | /path/to/extension                         |
 | Chrome       | Exclude switches                          | `{"excludeSwitches": ["enable-automation"]}`    | enable-automation                          |
 | Chrome       | Use automation extension                  | `{"useAutomationExtension": false}`             | true, false                                |
-| Edge         | Run Edge in headless mode                 | `{"args": ["--headless"]}`                      | --headless                                 |
-| Edge         | Set path to Edge binary                   | `{"binary": "/path/to/edge"}`                   | /path/to/edge                              |
 | Edge         | Use Chromium-based Edge                   | `{"useChromium": true}`                         | true, false                                |
 | Edge         | Set Edge Chromium driver                  | `{"edgeChromiumDriver": "/path/to/driver"}`     | /path/to/driver                            |
 | Chrome/Edge  | Set initial window size                   | `{"args": ["--window-size=1920,1080"]}`         | --window-size=int,int                      |
+| Chrome/Edge  | Run in headless mode                      | `{"args": ["--headless"]}`                      | --headless                                 |
+
 
 ## Optional parameters
 
@@ -193,6 +191,16 @@ Get a list of WebElements based on the expected condition, locator, and element_
 get_multiple_elements(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
+### get_first_element
+
+`get_first_element(self, elements: list[dict], wait_time: Optional[float])`
+
+Get the first available WebElement from a list of element dictionaries.
+
+```
+get_element([{"element": "element_value1", "locator": "locator", "exprected_condition": "expected_condition"}, {"element": "element_value2", "locator": "locator", "exprected_condition": "expected_condition"}], wait_time=wait_time)
+```
+
 ### get_text
 
 `get_text(self, element_value: str, locator: Optional[str], expected_condition: Optional[str])`
@@ -277,21 +285,6 @@ Determine whether a web element is present on the page based on
 web_page_contains(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
-### text_is_present
-
-`text_is_present(self, text: str, element_value: str, locator: Optional[str], text_location: Optional[str], wait_time: Optional[float])`
-
-Checks whether the specified text is present within a web element. text_location can be specified.
-
-- **anywhere**: *(Default)* Checks if the specified text appears anywhere within the element. 
-- **attribute**: Checks if the specified text is present in a specific attribute of the element.
-- **value**: Checks if the specified text matches the value attribute of the element.
-
-
-```
-text_is_present(text, element_value, locator=locator, text_location=text_location, wait_time=wait_time)
-```
-
 ### wait_for_element
 
 `wait_for_element(self, element_value: str, locator: Optional[str], expected_condition: Optional[str], wait_time: Optional[float])`
@@ -302,17 +295,21 @@ Wait for an element to be present based on the locator and expected condition.
 wait_for_element(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
+### text_is_present
+
+`text_is_present(self, text: str, element_value: str, locator: Optional[str], text_location: Optional[str], wait_time: Optional[float])`
+
+Checks whether the specified text is present within a web element. text_location can be specified.
+
+- **anywhere**: *(Default)* Checks if the specified text appears anywhere within the element.
+- **attribute**: Checks if the specified text is present in a specific attribute of the element.
+- **value**: Checks if the specified text matches the value attribute of the element.
+
+```
+text_is_present(text, element_value, locator=locator, text_location=text_location, wait_time=wait_time)
+```
+
 ## WebElement interactions
-
-### wait_for_element_we
-
-`wait_for_element_we(self, web_element: WebElement, expected_condition: Optional[str], wait_time: Optional[float])`
-
-Wait for an element to be present directly using WebElement and expected condition.
-
-```
-wait_for_element_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
-```
 
 ### get_text_we
 
@@ -396,4 +393,14 @@ Check if the web page contains an element directly using WebElement
 
 ```
 web_page_contains_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
+```
+
+### wait_for_element_we
+
+`wait_for_element_we(self, web_element: WebElement, expected_condition: Optional[str], wait_time: Optional[float])`
+
+Wait for an element to be present directly using WebElement and expected condition.
+
+```
+wait_for_element_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
 ```
