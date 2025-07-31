@@ -29,10 +29,10 @@ This module provides a comprehensive suite of helper classes and methods for int
 ## Typical Usage
 
 ```
-from wcp_library.browser_automation.browser import Browser, Firefox
+from wcp_library.browser_automation.browser import Browser
 
 options: {"timeouts": "implicit": 5000, "pageLoad": 30000}
-with Browser(Firefox, options) as driver:
+with Browser(Browser.Firefox, options) as driver:
     driver.go_to("https://example.com")
 ```
 
