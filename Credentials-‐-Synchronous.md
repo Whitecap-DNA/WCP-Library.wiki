@@ -1,8 +1,8 @@
 # CredentialManager
 
-The Credential Management in the library is built upon the PasswordState API. 
+The Credential Management in the library is built upon the Vault API. 
 
-It's initiated by passing along the PasswordState (the Vault) API key for the desired credentials list.
+It's initiated by passing along the Vault API key for the desired credentials list.
 
 ## Manager Creation
 
