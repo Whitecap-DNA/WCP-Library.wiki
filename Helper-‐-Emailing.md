@@ -4,6 +4,16 @@ This module provides functions to send emails with optional HTML formatting and 
 
 ## Overview
 
+This module is instantiated using the MailServer class. It requires the vault's internet api key (See Mitch for details). 
+
+```
+mail_server = MailServer(<Vault-Internet-API-Key>)
+mail_server.send_email("Python@wcap.ca",
+           ["user@wcap.ca"],
+           "Test Email",
+           "This is a plain text email.")
+```
+
 The module includes:
 
 - A core function send_email() for sending emails with flexible options.
@@ -69,46 +79,13 @@ Shortcut for sending emails to the reporting team.
 - Sender: python@wcap.ca
 - Recipient: reporting@wcap.ca
 
-### send_html_email() (DEPRECATED)
-
-#### Signature
-
-```
-send_html_email(sender: str, recipients: list, subject: str, html_content: str) -> None
-```
-
-#### Description
-
-Previously used for sending HTML emails. Now replaced by send_email() with body_type='html'.
-
-### email_with_attachments() (DEPRECATED)
-
-#### Signature
-
-```
-email_with_attachments(sender: str,
-                       recipients: list,
-                       subject: str,
-                       message: str = None,
-                       attachments: list[Path] = None
-) -> None
-```
-
-#### Description
-
-Previously used for sending emails with attachments. Now replaced by send_email().
-
-## SMTP Configuration
-
-- Server: mail.wcap.ca
-- Port: 25
-
 ## Usage Examples
 
 ### Send a plain text email
 
 ```
-send_email("Python@wcap.ca",
+mail_server = MailServer(<Vault-Internet-API-Key>)
+mail_server.send_email("Python@wcap.ca",
            ["user@wcap.ca"],
            "Test Email",
            "This is a plain text email.")
@@ -117,7 +94,8 @@ send_email("Python@wcap.ca",
 ### Send an HTML email
 
 ```
-send_email("Python@wcap.ca",
+mail_server = MailServer(<Vault-Internet-API-Key>)
+mail_server.send_email("Python@wcap.ca",
            ["user@wcap.ca"],
            "HTML Email",
            "`<h1>`Hello`</h1><p>`This is an HTML email.`</p>`",body_type="html"
@@ -128,7 +106,9 @@ send_email("Python@wcap.ca",
 
 ```
 from pathlib import Path
-send_email("Python@wcap.ca",
+
+mail_server = MailServer(<Vault-Internet-API-Key>)
+mail_server.send_email("Python@wcap.ca",
            ["user@wcap.ca"],
            "Report",
            "Please find the attached report.",
@@ -137,5 +117,6 @@ send_email("Python@wcap.ca",
 
 ### Send a reporting email
 ```
-email_reporting("Reporting report", "This is a log message")
+mail_server = MailServer(<Vault-Internet-API-Key>)
+mail_server.email_reporting("Reporting report", "This is a log message")
 ```
