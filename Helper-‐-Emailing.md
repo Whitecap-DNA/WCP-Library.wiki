@@ -7,7 +7,7 @@ This module provides functions to send emails with optional HTML formatting and 
 This module is instantiated using the MailServer class. It requires the vault's internet api key (See Mitch for details). 
 
 ```
-mail_server = MailServer(<Vault-Internet-API-Key>)
+mail_server = MailServer(<Vault-Internet-API-Key>, <SMTP2GO-Password-ID>)
 mail_server.send_email("Python@wcap.ca",
            ["user@wcap.ca"],
            "Test Email",
@@ -84,7 +84,7 @@ Shortcut for sending emails to the reporting team.
 ### Send a plain text email
 
 ```
-mail_server = MailServer(<Vault-Internet-API-Key>)
+mail_server = MailServer(<Vault-Internet-API-Key>, <SMTP2GO-Password-ID>)
 mail_server.send_email("Python@wcap.ca",
            ["user@wcap.ca"],
            "Test Email",
@@ -94,7 +94,7 @@ mail_server.send_email("Python@wcap.ca",
 ### Send an HTML email
 
 ```
-mail_server = MailServer(<Vault-Internet-API-Key>)
+mail_server = MailServer(<Vault-Internet-API-Key>, <SMTP2GO-Password-ID>)
 mail_server.send_email("Python@wcap.ca",
            ["user@wcap.ca"],
            "HTML Email",
@@ -107,7 +107,7 @@ mail_server.send_email("Python@wcap.ca",
 ```
 from pathlib import Path
 
-mail_server = MailServer(<Vault-Internet-API-Key>)
+mail_server = MailServer(<Vault-Internet-API-Key>, <SMTP2GO-Password-ID>)
 mail_server.send_email("Python@wcap.ca",
            ["user@wcap.ca"],
            "Report",
@@ -117,6 +117,6 @@ mail_server.send_email("Python@wcap.ca",
 
 ### Send a reporting email
 ```
-mail_server = MailServer(<Vault-Internet-API-Key>)
+mail_server = MailServer(<Vault-Internet-API-Key>, <SMTP2GO-Password-ID>)
 mail_server.email_reporting("Reporting report", "This is a log message")
 ```
