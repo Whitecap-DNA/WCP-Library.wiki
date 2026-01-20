@@ -150,11 +150,11 @@ data_df = pd.DataFrame(data)
 PostgresConnection.remove_matching_data(dfObj=data_df, outputTableName="test_table", match_cols=['col_1'])
 ```
 
-### export_DF_to_warehouse
+### export_df_to_warehouse
 
-`def export_DF_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
+`def export_df_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
 
-"export_DF_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connections#execute_many) that does the work for you, to export a pandas dataframe to the Postgres database.
+"export_df_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connections#execute_many) that does the work for you, to export a pandas dataframe to the Postgres database.
 
 It takes in the parameters: pandas DF, output table name, column list, and an optional bool to remove_nan values from export.
 
@@ -168,14 +168,14 @@ data_df = pd.DataFrame(data)
 
 ...
 
-PostgresConnection.export_DF_to_warehouse(dfObj=data_df, outputTableName="test_table", columns=data_df.columns, remove_nan=True)
+PostgresConnection.export_df_to_warehouse(dfObj=data_df, outputTableName="test_table", columns=data_df.columns, remove_nan=True)
 ```
 
-### upsert_DF_to_warehouse
+### upsert_df_to_warehouse
 
 `def upsert_df_to_warehouse(self, df: pd.DataFrame, table_name: str, columns: list, match_cols: list, remove_nan=False) -> int:`
 
-"upsert_DF_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connections#execute_many) that does the work for you, to export a pandas dataframe to the Postgres database. Unlike "export_df_to_warehouse", this function provides upsert functionality on conflict. The output table needs to have primary keys, and the match_cols list should match those.
+"upsert_df_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connections#execute_many) that does the work for you, to export a pandas dataframe to the Postgres database. Unlike "export_df_to_warehouse", this function provides upsert functionality on conflict. The output table needs to have primary keys, and the match_cols list should match those.
 
 It takes in the parameters: pandas DF, output table name, column list, match column list, and an optional bool to remove_nan values from export.
 
@@ -357,11 +357,11 @@ data_df = pd.DataFrame(data)
 await PostgresConnection.remove_matching_data(dfObj=data_df, outputTableName="test_table", match_cols=['col_1'])
 ```
 
-### export_DF_to_warehouse
+### export_df_to_warehouse
 
-`async def export_DF_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
+`async def export_df_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
 
-"export_DF_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#execute_many-1) that does the work for you, to export a pandas dataframe to the Postgres database.
+"export_df_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connection#execute_many-1) that does the work for you, to export a pandas dataframe to the Postgres database.
 
 It takes in the parameters: pandas DF, output table name, column list, and an optional bool to remove_nan values from export.
 
@@ -375,14 +375,14 @@ data_df = pd.DataFrame(data)
 
 ...
 
-await PostgresConnection.export_DF_to_warehouse(dfObj=data_df, outputTableName="test_table", columns=data_df.columns, remove_nan=True)
+await PostgresConnection.export_df_to_warehouse(dfObj=data_df, outputTableName="test_table", columns=data_df.columns, remove_nan=True)
 ```
 
-### upsert_DF_to_warehouse
+### upsert_df_to_warehouse
 
 `async def upsert_df_to_warehouse(self, df: pd.DataFrame, table_name: str, columns: list, match_cols: list, remove_nan=False) -> int:`
 
-"upsert_DF_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connections#execute_many) that does the work for you, to export a pandas dataframe to the Postgres database. Unlike "export_df_to_warehouse", this function provides upsert functionality on conflict. The output table needs to have primary keys, and the match_cols list should match those.
+"upsert_df_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Postgres-Connections#execute_many) that does the work for you, to export a pandas dataframe to the Postgres database. Unlike "export_df_to_warehouse", this function provides upsert functionality on conflict. The output table needs to have primary keys, and the match_cols list should match those.
 
 It takes in the parameters: pandas DF, output table name, column list, match column list, and an optional bool to remove_nan values from export.
 
