@@ -143,11 +143,11 @@ data_df = pd.DataFrame(data)
 OracleConnection.remove_matching_data(dfObj=data_df, outputTableName="test_table", match_cols=['col_1'])
 ```
 
-### export_DF_to_warehouse
+### export_df_to_warehouse
 
-`def export_DF_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
+`def export_df_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
 
-"export_DF_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#execute_many) that does the work for you, to export a pandas dataframe to the Oracle database.
+"export_df_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#execute_many) that does the work for you, to export a pandas dataframe to the Oracle database.
 
 It takes in the parameters: pandas DF, output table name, column list, and an optional bool to remove_nan values from export.
 
@@ -161,7 +161,7 @@ data_df = pd.DataFrame(data)
 
 ...
 
-OracleConnection.export_DF_to_warehouse(dfObj=data_df, outputTableName="test_table", columns=data_df.columns, remove_nan=True)
+OracleConnection.export_df_to_warehouse(dfObj=data_df, outputTableName="test_table", columns=data_df.columns, remove_nan=True)
 ```
 
 ### truncate_table
@@ -329,11 +329,11 @@ data_df = pd.DataFrame(data)
 await OracleConnection.remove_matching_data(dfObj=data_df, outputTableName="test_table", match_cols=['col_1'])
 ```
 
-### export_DF_to_warehouse
+### export_df_to_warehouse
 
-`async def export_DF_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
+`async def export_df_to_warehouse(self, dfObj: pd.DataFrame, outputTableName: str, columns: list, remove_nan=False) -> None:`
 
-"export_DF_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#execute_many-1) that does the work for you, to export a pandas dataframe to the Oracle database.
+"export_df_to_warehouse" is an extension of [execute_many](https://github.com/Whitecap-DNA/WCP-Library/wiki/Oracle-Connection#execute_many-1) that does the work for you, to export a pandas dataframe to the Oracle database.
 
 It takes in the parameters: pandas DF, output table name, column list, and an optional bool to remove_nan values from export.
 
@@ -347,7 +347,7 @@ data_df = pd.DataFrame(data)
 
 ...
 
-await OracleConnection.export_DF_to_warehouse(dfObj=data_df, outputTableName="test_table", columns=data_df.columns, remove_nan=True)
+await OracleConnection.export_df_to_warehouse(dfObj=data_df, outputTableName="test_table", columns=data_df.columns, remove_nan=True)
 ```
 
 ### truncate_table
