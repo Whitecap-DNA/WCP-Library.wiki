@@ -50,7 +50,6 @@ options = {"timeouts": {"implicit": 5000}}
 sp_config = {
     "headers": {"Authorization": "Bearer <token>"},
     "site_id": "<site-id>",
-    "file_path": "/Shared Documents/Screenshots",
 }
 
 with Browser(Browser.Firefox, options, sharepoint_config=sp_config) as driver:
