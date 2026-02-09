@@ -4,36 +4,57 @@ This library provides a structured and extensible framework for browser automati
 
 ## Browser
 
-This module defines the foundational architecture for browser automation. It introduces a base class for shared browser logic and specialized subclasses for Chrome, Firefox, and Edge. It also includes a context manager to streamline browser session management.
+This module defines the foundational architecture for browser automation. It introduces a base class (`BaseSelenium`) for shared browser logic and specialized subclasses for Chrome, Firefox, and Edge. A standalone context manager (`Browser`) streamlines browser session management.
 
 ### Key Features
 
 - Unified interface for launching and managing Selenium WebDriver sessions.
-- Supports usage of Firefox, Edge, and Chrome
+- Supports Firefox, Edge, and Chrome.
 - Support for browser-specific configurations via JSON-style dictionaries.
-- Context manager (Browser) for automatic setup and teardown of browser sessions.
-- Seamless integration with interaction utilities from interactions.py.
+- Optional SharePoint integration for uploading error screenshots.
+- Context manager (`Browser`) for automatic setup and teardown of browser sessions.
+- Seamless integration with interaction utilities from `interactions.py`.
 
 ## Interactions
 
-This module provides a comprehensive suite of helper classes and methods for interacting with web elements using Selenium WebDriver. It supports both locator-based and direct WebElement-based interactions.
+This module provides a comprehensive suite of helper classes and methods for interacting with web elements using Selenium WebDriver. It is split into two independent subclasses of a shared `Interactions` base:
 
-### Key features
+- **`UIInteractions`** — locator-based interactions (find elements by CSS, XPath, ID, etc.).
+- **`WEInteractions`** — direct `WebElement`-based interactions (operate on already-located elements).
 
-- Screenshots are automatically captured on exceptions and saved to a predefined directory (P:/Python/RPA/Execution Error Screenshots).
+### Key Features
+
+- Error screenshots are automatically captured on exceptions and uploaded to SharePoint (if configured) or saved to a local fallback directory.
 - All exceptions are logged with contextual information to aid debugging.
-- Includes a WebDriverWait call in each function to allow optional wait configurations.
+- Every function includes a `WebDriverWait` call to allow optional wait configurations.
 
 # Usage
 
 ## Typical Usage
 
-```
+```python
 from wcp_library.browser_automation.browser import Browser
 
-options: {"timeouts": "implicit": 5000, "pageLoad": 30000}
+options = {"timeouts": {"implicit": 5000, "pageLoad": 30000}}
+
 with Browser(Browser.Firefox, options) as driver:
-    driver.go_to("https://example.com")
+    driver.go_to("https://example.com")
+```
+
+### With SharePoint error screenshots
+
+```python
+from wcp_library.browser_automation.browser import Browser
+
+options = {"timeouts": {"implicit": 5000}}
+sp_config = {
+    "headers": {"Authorization": "Bearer <token>"},
+    "site_id": "<site-id>",
+    "file_path": "/Shared Documents/Screenshots",
+}
+
+with Browser(Browser.Firefox, options, sharepoint_config=sp_config) as driver:
+    driver.go_to("https://example.com")
 ```
 
 ## Available Browser Options
@@ -42,13 +63,12 @@ with Browser(Browser.Firefox, options) as driver:
 | ------------ | ----------------------------------------- | ----------------------------------------------- | ------------------------------------------ |
 | All Browsers | Set browser timeouts (in ms)              | `{"timeouts": {"implicit": 5000, ...}}`         | implicit, pageLoad, script                 |
 | All Browsers | Name of the browser                       | `{"browserName": "chrome"}`                     | chrome, firefox, edge, safari              |
-| All Browsers | Specific version of the browser to use.   | `{"browserVersion": "latest"}`                  | latest, 91.0, 90.0                         |
+| All Browsers | Specific version of the browser to use    | `{"browserVersion": "latest"}`                  | latest, 91.0, 90.0                         |
 | All Browsers | OS platform (e.g., 'Windows 10', 'Linux') | `{"platformName": "Windows 10"}`                | Windows 10, Linux, macOS                   |
-| All Browsers | Strategy for page loads: normal, eager... | `{"pageLoadStrategy": "normal"}`                | normal, eager, none                        |
+| All Browsers | Strategy for page loads                   | `{"pageLoadStrategy": "normal"}`                | normal, eager, none                        |
 | All Browsers | Accept self-signed or invalid certs       | `{"acceptInsecureCerts": true}`                 | true, false                                |
-| All Browsers | Set path to browser binary                | `{"binary": "/path/to/biary"}`                  | /path/to/binary                            |
-| Firefox      | Set download folder list                  | `{"prefs": {"browser.download.folderList": 2}}` | 1(Download folder), 2(User set directory)  |
-| Firefox      | Set download directory                    | `{"prefs": {"browser.download.dir": "/tmp"}}`   | /tmp                                       |
+| All Browsers | Set path to browser binary                | `{"binary": "/path/to/binary"}`                 | /path/to/binary                            |
+| All Browsers | Set download directory                    | `{"download_path": "/tmp"}`                     | /tmp, any valid path                       |
 | Firefox      | Run Firefox in headless mode              | `{"args": ["-headless"]}`                       | -headless                                  |
 | Firefox      | Set Firefox log level                     | `{"log": {"level": "trace"}}`                   | trace, debug, info, warn, error            |
 | Firefox      | Set Firefox profile                       | `{"profile": "/path/to/profile"}`               | /path/to/profile                           |
@@ -56,54 +76,54 @@ with Browser(Browser.Firefox, options) as driver:
 | Chrome       | Disable GPU acceleration                  | `{"args": ["--disable-gpu"]}`                   | --disable-gpu                              |
 | Chrome       | Set experimental options                  | `{"prefs": {"download.default_directory":...}}` | profile.default_content_settings.popups... |
 | Chrome       | Set Chrome extensions                     | `{"extensions": ["/path/to/extension"]}`        | /path/to/extension                         |
-| Chrome       | Exclude switches                          | `{"excludeSwitches": ["enable-automation"]}`    | enable-automation                          |
+| Chrome       | Exclude switches                          | `{"excludeSwitches": ["enable-automation"]}`     | enable-automation                          |
 | Chrome       | Use automation extension                  | `{"useAutomationExtension": false}`             | true, false                                |
 | Edge         | Use Chromium-based Edge                   | `{"useChromium": true}`                         | true, false                                |
 | Edge         | Set Edge Chromium driver                  | `{"edgeChromiumDriver": "/path/to/driver"}`     | /path/to/driver                            |
 | Chrome/Edge  | Set initial window size                   | `{"args": ["--window-size=1920,1080"]}`         | --window-size=int,int                      |
 | Chrome/Edge  | Run in headless mode                      | `{"args": ["--headless"]}`                      | --headless                                 |
 
+## Optional Parameters
 
-## Optional parameters
-
-There are a few optional function parameters to ease the usage of the backend Selenium functions
+There are a few optional function parameters to ease the usage of the backend Selenium functions.
 
 ### locator
 
-The HTML locator used to find a web element on a page
+The HTML locator used to find a web element on a page. Used by `UIInteractions` methods.
 
 - **css**: *(Default)* Selects elements using CSS selectors.
 - **id**: Selects an element by its unique ID attribute.
-- **name**: Selects elements by the value of their 'name' attribute.
+- **name**: Selects elements by the value of their `name` attribute.
 - **class**: Selects elements by their class name.
 - **tag**: Selects elements by their HTML tag name.
 - **xpath**: Selects elements using XPath expressions.
 - **link_text**: Selects anchor elements whose visible text matches exactly.
 - **partial_link_text**: Selects anchor elements whose visible text contains the specified substring.
 
-### Expected condition (when interacting with a single element)
+### Expected Condition (single element — `UIInteractions`)
 
 - **clickable**: *(Default)* Waits until the element is both visible and enabled so that it can be clicked.
 - **present**: Waits until the element is present in the DOM, regardless of its visibility.
-- **visible**: Waits until the element is visible on the page (i.e., it is not only present in the DOM but also displayed).
+- **visible**: Waits until the element is visible on the page.
 - **selected**: Waits until the element is selected (useful for checkboxes, radio buttons, etc.).
 - **frame_available**: Waits until the specified frame is available.
 
-### Expected condition (When interacting with multiple elements)
+### Expected Condition (multiple elements — `UIInteractions`)
 
+- **visible**: *(Default)* Waits until all the elements are visible on the page.
 - **present**: Waits until all the elements are present in the DOM, regardless of their visibility.
-- **visible**: Waits until all the elements are visible on the page (i.e., it is not only present in the DOM but also displayed).
 
-### Expected conditions (when interacting directly with a WebElement)
+### Expected Condition (WebElement — `WEInteractions`)
 
 - **clickable**: *(Default)* Waits until the element is both visible and enabled so that it can be clicked.
-- **visible**: Waits until the element is present in the DOM and visible (i.e., its height and width are greater than 0).
+- **visible**: Waits until the element is present in the DOM and visible.
+- **invisible**: Waits until the element is no longer visible.
 - **selected**: Waits until the element is selected (useful for checkboxes, radio buttons, etc.).
 - **staleness**: Waits until the element is no longer attached to the DOM.
 
-### Wait time
+### Wait Time
 
-By default it will use the implicit timeout set in the options but can be overwritten for specific purposes.
+By default it will use the implicit timeout set in the browser options (converted from milliseconds to seconds) but can be overridden per call.
 
 # Functions
 
@@ -111,296 +131,344 @@ By default it will use the implicit timeout set in the options but can be overwr
 
 ### go_to
 
-`go_to(self, url: str | URL)`
+`go_to(self, url: str | URL) -> None`
 
 Navigate to the specified URL.
 
+```python
+driver.go_to(url)
 ```
-go_to(url)
+
+### refresh_page
+
+`refresh_page(self) -> None`
+
+Refresh the current page.
+
+```python
+driver.refresh_page()
 ```
 
 ### get_url
 
-`get_url(self)`
+`get_url(self) -> str`
 
 Get the current URL of the page.
 
-```
-get_url()
+```python
+driver.get_url()
 ```
 
 ### get_title
 
-`get_title(self)`
+`get_title(self) -> str`
 
 Get the title of the current page.
 
-```
-get_title()
+```python
+driver.get_title()
 ```
 
 ### switch_to_window
 
-`switch_to_window(self, window_handle: Optional[str])`
+`switch_to_window(self, window_handle: str | list | None = None) -> dict | None`
 
-Switches the browser context to a new window. If none is specified, it will switch to the next opened window.
+Switch the browser context to a new window. If none is specified, it will switch to the next opened window and return a dictionary with the original, new, and all window handles.
 
-```
-switch_to_window(window_handle=window_handle)
+```python
+driver.switch_to_window(window_handle=window_handle)
 ```
 
 ### close_window
 
-`close_window(self, window_handle: Optional[str])`
+`close_window(self, window_handle: str | None = None) -> None`
 
-Closes a browser window. If none is specified, the window with current focus will be closed.
+Close a browser window. If none is specified, the window with current focus will be closed.
 
-```
-close_window(window_handle=window_handle)
+```python
+driver.close_window(window_handle=window_handle)
 ```
 
 ### take_screenshot
 
-`take_screenshot(self, file_path: str)`
+`take_screenshot(self, file_path: str) -> None`
 
 Take a screenshot of the current page and save it to the specified file path.
 
-```
-take_screenshot(file_path)
+```python
+driver.take_screenshot(file_path)
 ```
 
-## HTML locator interactions
+### force_wait
+
+`force_wait(wait_time: int | float) -> None`
+
+Block execution for a fixed duration (in seconds).
+
+```python
+driver.force_wait(5)
+```
+
+### execute_script
+
+`execute_script(self, script: str, *args) -> Any`
+
+Execute JavaScript code in the browser context.
+
+```python
+driver.execute_script("return document.title;")
+driver.execute_script("arguments[0].click();", element)
+```
+
+## HTML Locator Interactions (`UIInteractions`)
 
 ### get_element
 
-`get_element(self, element_value: str, locator: Optional[str], expected_condition: Optional[str], wait_time: Optional[float])`
+`get_element(self, element_value: str, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> WebElement`
 
-Get a single WebElement based on the expected condition, locator, and element_value.
+Get a single WebElement based on the expected condition, locator, and element value.
 
-```
-get_element(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
+```python
+driver.get_element(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
 ### get_multiple_elements
 
-`get_multiple_elements(self, element_value: str, locator: Optional[str], expected_condition: Optional[str], wait_time: Optional[float])`
+`get_multiple_elements(self, element_value: str, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> list[WebElement]`
 
-Get a list of WebElements based on the expected condition, locator, and element_value.
+Get a list of WebElements based on the expected condition, locator, and element value.
 
-```
-get_multiple_elements(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
+```python
+driver.get_multiple_elements(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
 ### get_first_element
 
-`get_first_element(self, elements: list[dict], wait_time: Optional[float])`
+`get_first_element(self, elements: list[dict], wait_time: float | None = 0) -> WebElement`
 
-Get the first available WebElement from a list of element dictionaries.
+Get the first available WebElement from a list of element dictionaries. Each dictionary must contain an `element` key and may optionally contain `locator` (default `"css"`) and `expected_condition` (default `"clickable"`).
 
-```
-get_element([{"element": "element_value1", "locator": "locator", "exprected_condition": "expected_condition"}, {"element": "element_value2", "locator": "locator", "exprected_condition": "expected_condition"}], wait_time=wait_time)
+```python
+driver.get_first_element([
+    {"element": "#btn-primary", "locator": "css"},
+    {"element": "//button[@id='fallback']", "locator": "xpath"},
+], wait_time=wait_time)
 ```
 
 ### get_text
 
-`get_text(self, element_value: str, locator: Optional[str], expected_condition: Optional[str])`
+`get_text(self, element_value: str, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> str`
 
-Get the text of the WebElement based on the locator and expected condition.
+Get the visible text of an element.
 
-```
-get_text(element_value, locator=locator, expected_condition=expected_condition)
-```
-
-### get_table
-
-`get_table(self, element_value: str, locator: Optional[str], expected_condition: Optional[str])`
-
-Get the data from a table element.
-
-```
-get_table(element_value, locator=locator, expected_condition=expected_condition)
+```python
+driver.get_text(element_value, locator=locator, expected_condition=expected_condition)
 ```
 
 ### get_value
 
-`get_value(self, element_value: str, locator: Optional[str], expected_condition: Optional[str])`
+`get_value(self, element_value: str, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> str`
 
-Get the value attribute of the WebElement based on the locator and expected condition.
+Get the `value` attribute of an element.
 
+```python
+driver.get_value(element_value, locator=locator, expected_condition=expected_condition)
 ```
-get_value(element_value, locator=locator, expected_condition=expected_condition)
+
+### get_table
+
+`get_table(self, element_value: str, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> pd.DataFrame`
+
+Parse an HTML `<table>` element into a pandas DataFrame.
+
+```python
+driver.get_table(element_value, locator=locator, expected_condition=expected_condition)
 ```
 
 ### press_button
 
-`press_button(self, element_value: str, locator: Optional[str], expected_condition: Optional[str])`
+`press_button(self, element_value: str, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> None`
 
-Click on the WebElement based on the locator and expected condition.
+Click an element.
 
-```
-press_button(element_value, locator=locator, expected_condition=expected_condition)
+```python
+driver.press_button(element_value, locator=locator, expected_condition=expected_condition)
 ```
 
 ### enter_text
 
-`enter_text(self, text: str, element_value: str, locator: Optional[str], expected_condition: Optional[str])`
+`enter_text(self, text: str, element_value: str, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> None`
 
-Populate the text field with the provided text.
+Clear and populate a text field with the provided text.
 
-```
-enter_text(text, element_value, locator=locator, expected_condition=expected_condition)
+```python
+driver.enter_text(text, element_value, locator=locator, expected_condition=expected_condition)
 ```
 
 ### set_checkbox_state
 
-`set_checkbox_state(self, state: bool, element_value: str, locator: Optional[str], expected_condition: Optional[str])`
+`set_checkbox_state(self, state: bool, element_value: str, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> None`
 
-Set the state of a checkbox.
+Set a checkbox to the desired state.
 
-```
-set_checkbox_state(state, element_value, locator=locator, expected_condition=expected_condition)
+```python
+driver.set_checkbox_state(True, element_value, locator=locator, expected_condition=expected_condition)
 ```
 
 ### set_select_option
 
-`set_select_option(self, option: str, element_value: str, select_type: str, locator: Optional[str], expected_condition: Optional[str])`
+`set_select_option(self, option: str, element_value: str, select_type: str | None = None, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> None`
 
-Select an option from a dropdown. select_type can be specified
+Choose an option from a `<select>` dropdown. `select_type` can be specified:
 
 - **value**: *(Default)* Selects the option based on the value of its `value` attribute.
 - **visible_text**: Selects the option that displays the specified text to the user.
 - **index**: Selects the option based on its position (zero-based index) in the dropdown list.
 
-```
-set_select_option(option, element_value, select_type=select_type, locator=locator, expected_condition=expected_condition)
+```python
+driver.set_select_option(option, element_value, select_type="visible_text", locator=locator)
 ```
 
 ### web_page_contains
 
-`web_page_contains(self, element_value: str, locator: Optional[str], expected_condition: Optional[str], wait_time: Optional[float])`
+`web_page_contains(self, element_value: str, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> WebElement | False`
 
-Determine whether a web element is present on the page based on
+Check whether an element is present on the page. Returns the element if found, otherwise `False`.
 
-```
-web_page_contains(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
+```python
+driver.web_page_contains(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
 ### wait_for_element
 
-`wait_for_element(self, element_value: str, locator: Optional[str], expected_condition: Optional[str], wait_time: Optional[float])`
+`wait_for_element(self, element_value: str, locator: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> WebElement`
 
-Wait for an element to be present based on the locator and expected condition.
+Block until an element meets the expected condition.
 
-```
-wait_for_element(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
+```python
+driver.wait_for_element(element_value, locator=locator, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
 ### text_is_present
 
-`text_is_present(self, text: str, element_value: str, locator: Optional[str], text_location: Optional[str], wait_time: Optional[float])`
+`text_is_present(self, text: str, element_value: str, locator: str | None = None, text_location: str | None = None, wait_time: float | None = 0) -> WebElement | False`
 
-Checks whether the specified text is present within a web element. text_location can be specified.
+Check whether the specified text is present within an element. Returns the element if found, otherwise `False`. `text_location` can be specified:
 
 - **anywhere**: *(Default)* Checks if the specified text appears anywhere within the element.
 - **attribute**: Checks if the specified text is present in a specific attribute of the element.
 - **value**: Checks if the specified text matches the value attribute of the element.
 
-```
-text_is_present(text, element_value, locator=locator, text_location=text_location, wait_time=wait_time)
+```python
+driver.text_is_present(text, element_value, locator=locator, text_location=text_location, wait_time=wait_time)
 ```
 
-## WebElement interactions
+## WebElement Interactions (`WEInteractions`)
+
+### wait_for_element_we
+
+`wait_for_element_we(self, web_element: WebElement, expected_condition: str | None = None, wait_time: float | None = 0) -> WebElement`
+
+Block until a WebElement meets the expected condition.
+
+```python
+driver.wait_for_element_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
+```
 
 ### get_text_we
 
-`get_text_we(self, web_element: WebElement, expected_condition: Optional[str], wait_time: Optional[float])`
+`get_text_we(self, web_element: WebElement, expected_condition: str | None = None, wait_time: float | None = 0) -> str`
 
-Get the text of the WebElement directly.
+Get the visible text of a WebElement.
 
-```
-get_text_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
-```
-
-### get_table_we
-
-`get_table_we(self, web_element: WebElement, expected_condition: Optional[str], wait_time: Optional[float])`
-
-Get the data from a table element directly.
-
-```
-get_table_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
+```python
+driver.get_text_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
 ### get_value_we
 
-`get_value_we(self, web_element: WebElement, expected_condition: Optional[str], wait_time: Optional[float])`
+`get_value_we(self, web_element: WebElement, expected_condition: str | None = None, wait_time: float | None = 0) -> str`
 
-Get the value attribute of the WebElement directly.
+Get the `value` attribute of a WebElement.
 
+```python
+driver.get_value_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
 ```
-get_value_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
+
+### get_table_we
+
+`get_table_we(self, web_element: WebElement, expected_condition: str | None = None, wait_time: float | None = 0) -> pd.DataFrame`
+
+Parse an HTML `<table>` WebElement into a pandas DataFrame.
+
+```python
+driver.get_table_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
 ### press_button_we
 
-`press_button_we(self, web_element: WebElement, expected_condition: Optional[str], wait_time: Optional[float])`
+`press_button_we(self, web_element: WebElement, expected_condition: str | None = None, wait_time: float | None = 0) -> None`
 
-Click on the WebElement directly.
+Click a WebElement.
 
-```
-press_button_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
+```python
+driver.press_button_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
 ### enter_text_we
 
-`enter_text_we(self, text: str, web_element: WebElement, expected_condition: Optional[str], wait_time: Optional[float])`
+`enter_text_we(self, text: str, web_element: WebElement, expected_condition: str | None = None, wait_time: float | None = 0) -> None`
 
-Populate the text field with the provided text directly.
+Clear and populate a text field via WebElement.
 
-```
-enter_text_we(text, web_element, expected_condition=expected_condition, wait_time=wait_time)
+```python
+driver.enter_text_we(text, web_element, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
 ### set_checkbox_state_we
 
-`set_checkbox_state_we(self, state: bool, web_element: WebElement, expected_condition: Optional[str], wait_time: Optional[float])`
+`set_checkbox_state_we(self, state: bool, web_element: WebElement, expected_condition: str | None = None, wait_time: float | None = 0) -> None`
 
-Set the state of a checkbox directly.
+Set a checkbox to the desired state via WebElement.
 
-```
-set_checkbox_state_we(state, web_element, expected_condition=expected_condition, wait_time=wait_time)
+```python
+driver.set_checkbox_state_we(True, web_element, expected_condition=expected_condition, wait_time=wait_time)
 ```
 
 ### set_select_option_we
 
-`set_select_option_we(self, option: str, web_element: WebElement, select_type: str, expected_condition: Optional[str], wait_time: Optional[float])`
+`set_select_option_we(self, option: str, web_element: WebElement, select_type: str | None = None, expected_condition: str | None = None, wait_time: float | None = 0) -> None`
 
-Select an option from a dropdown directly. select_type can be specified
+Choose an option from a `<select>` dropdown via WebElement. `select_type` can be specified:
 
 - **value**: *(Default)* Selects the option based on the value of its `value` attribute.
 - **visible_text**: Selects the option that displays the specified text to the user.
 - **index**: Selects the option based on its position (zero-based index) in the dropdown list.
 
-```
-set_select_option_we(option, web_element, select_type=select_type, expected_condition=expected_condition, wait_time=wait_time)
+```python
+driver.set_select_option_we(option, web_element, select_type="visible_text")
 ```
 
 ### web_page_contains_we
 
-`web_page_contains_we(self, web_element: WebElement, expected_condition: Optional[str], wait_time: Optional[float])`
+`web_page_contains_we(self, web_element: WebElement, expected_condition: str | None = None, wait_time: float | None = 0) -> WebElement | False`
 
-Check if the web page contains an element directly using WebElement
+Check if a WebElement is present and meets a condition. Returns the element if found, otherwise `False`.
 
+```python
+driver.web_page_contains_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
 ```
-web_page_contains_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
-```
 
-### wait_for_element_we
+### text_is_present_we
 
-`wait_for_element_we(self, web_element: WebElement, expected_condition: Optional[str], wait_time: Optional[float])`
+`text_is_present_we(self, web_element: WebElement, text: str, text_location: str | None = None, wait_time: float | None = 0) -> WebElement | False`
 
-Wait for an element to be present directly using WebElement and expected condition.
+Check whether the specified text is present within a WebElement. Returns the element if found, otherwise `False`. `text_location` can be specified:
 
-```
-wait_for_element_we(web_element, expected_condition=expected_condition, wait_time=wait_time)
+- **anywhere**: *(Default)* Checks if the specified text appears anywhere within the element.
+- **attribute**: Checks if the specified text is present in a specific attribute of the element.
+- **value**: Checks if the specified text matches the value attribute of the element.
+
+```python
+driver.text_is_present_we(web_element, text, text_location=text_location, wait_time=wait_time)
 ```
