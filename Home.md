@@ -21,6 +21,5 @@ Please see [this](https://github.com/Whitecap-DNA/WCP-Library/wiki/%23Extra-Uses
 4. [Emailing](https://github.com/Whitecap-DNA/WCP-Library/wiki/Helper-%E2%80%90-Emailing#emailing)
 5. [Informatica](https://github.com/Whitecap-DNA/WCP-Library/wiki/Helper-%E2%80%90-Informatica-API)
 6. [Logging](https://github.com/Whitecap-DNA/WCP-Library/wiki/Helper-%E2%80%90-Logging)
-7. [Selenium Helper](https://github.com/Whitecap-DNA/WCP-Library/wiki/Helper-%E2%80%90-Selenium)
 8. [Time](https://github.com/Whitecap-DNA/WCP-Library/wiki/Helper-%E2%80%90-Time)
 9. [Browser Automation](https://github.com/Whitecap-DNA/WCP-Library/wiki/Helper-%E2%80%90-Browser-Automation)
