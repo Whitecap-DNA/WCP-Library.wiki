@@ -82,9 +82,13 @@ with Browser(Browser.Firefox, options, sharepoint_config=sp_config) as driver:
 | Chrome/Edge  | Set initial window size                   | `{"args": ["--window-size=1920,1080"]}`         | --window-size=int,int                      |
 | Chrome/Edge  | Run in headless mode                      | `{"args": ["--headless"]}`                      | --headless                                 |
 
-## Optional Parameters
+## SharePoint Configuration (Optional)
 
-There are a few optional function parameters to ease the usage of the backend Selenium functions.
+To save execution screenshots to SharePoint in case of RPA error, add sharepoint_config to the Browser creation with the following keys:
+* `site_id`
+* `app_id`
+* `app_secret`
+* `tenant_id`
 
 ### locator
 
