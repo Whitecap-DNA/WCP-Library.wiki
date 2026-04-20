@@ -17,16 +17,18 @@ This module defines the foundational configuration and authentication for the Mi
 
 This module provides a comprehensive suite of functions for interacting with SharePoint sites, files, and lists through the Microsoft Graph API. It is organized into three logical groups:
 
-- **Site Functions** — retrieve site metadata from a SharePoint URL.
-- **File Functions** — get metadata/content, upload, download, move, rename, copy, and remove files.
+- **Site Functions** — retrieve site metadata from a SharePoint URL; enumerate a site's document libraries (drives) and resolve drive IDs by name.
+- **File Functions** — list folder contents, get metadata/content, upload, download, move, rename, copy, and remove files. All file helpers can target the site's default drive or an explicit non-default drive.
 - **List Functions** — get, create, remove lists; get, create, update, and remove list items.
 
 ### Key Features
 
 - Full CRUD operations for SharePoint files and list items.
+- Drive-scoped file operations — every file helper accepts an optional `drive_id` keyword argument to target a specific document library (e.g. a company-specific drive on a site that hosts multiple libraries). When omitted, the site's default drive is used.
 - File operations support conflict behavior configuration (`rename`, `replace`, `fail`).
 - Flexible content input for uploads (bytes, bytearray, memoryview, or base64-encoded strings).
 - OData filter support for list item queries.
+- Automatic pagination of `@odata.nextLink` in `list_folder`, `get_drives`, `get_lists`, and `get_list_items` — results are returned complete rather than silently truncated to the first page. An optional `page_size` keyword argument tunes the `$top` value on the initial request.
 - All exceptions are logged with contextual information to aid debugging.
 
 ## Mail
@@ -83,11 +85,35 @@ headers = get_headers(app_id, app_secret, tenant_id)
 site = get_site_metadata(headers, "https://contoso.sharepoint.com/sites/MySite")
 site_id = site["id"]
 
-# Upload a file
+# Upload a file to the site's default drive
 upload_file(headers, site_id, "/Shared Documents/Reports", "report.xlsx", file_bytes)
 
 # Query list items with OData filter
 items = get_list_items(headers, site_id, list_id, odata_filter="fields/Status eq 'Active'")
+```
+
+### Targeting a non-default drive
+
+Sites with multiple document libraries (e.g. one drive per company) can be targeted by resolving the drive ID and passing it as the `drive_id` keyword argument. Every file helper supports this.
+
+```python
+from wcp_library.graph import get_headers
+from wcp_library.graph.sharepoint import (
+    get_site_metadata, get_drive_id_by_name, list_folder, upload_file,
+)
+
+headers = get_headers(app_id, app_secret, tenant_id)
+site = get_site_metadata(headers, "https://contoso.sharepoint.com/sites/APFileCaptureRepository")
+drive_id = get_drive_id_by_name(headers, site["id"], "01_Whitecap")
+
+# List a folder in the non-default drive (all pages, not just the first ~200)
+files = list_folder(headers, site["id"], "/2026/04/20", drive_id=drive_id)
+
+# Upload to the same drive
+upload_file(
+    headers, site["id"], "/2026/04/20", "invoice.pdf", file_bytes,
+    drive_id=drive_id,
+)
 ```
 
 ## Mail Example
@@ -186,21 +212,63 @@ Retrieve site metadata from a SharePoint site URL. The URL must be the site home
 get_site_metadata(headers, "https://contoso.sharepoint.com/sites/MySite")
 ```
 
+### get_drives
+
+`get_drives(headers: dict, site_id: str, *, page_size: int | None = None) -> list[dict] | None`
+
+List document libraries (drives) on a SharePoint site. Follows `@odata.nextLink` across all pages. Returns `None` on error. An optional `page_size` tunes the Graph `$top` value on the initial request.
+
+```python
+drives = get_drives(headers, site_id)
+for drive in drives:
+    print(drive["name"], drive["id"])
+```
+
+### get_drive_id_by_name
+
+`get_drive_id_by_name(headers: dict, site_id: str, drive_name: str) -> str | None`
+
+Resolve a drive ID by its display name. The match is case-sensitive and exact. Returns `None` if no drive matches or the underlying request fails.
+
+```python
+drive_id = get_drive_id_by_name(headers, site_id, "01_Whitecap")
+```
+
 ## SharePoint — File Functions
+
+All file helpers accept an optional keyword-only `drive_id` argument. When omitted (the default), operations target the site's default document library. When provided, operations target the specified drive — useful for sites that host multiple libraries.
+
+### list_folder
+
+`list_folder(headers: dict, site_id: str, folder_path: str, *, drive_id: str | None = None, page_size: int | None = None) -> list | None`
+
+List the immediate children of a folder. Follows `@odata.nextLink` across all pages — results are not silently truncated at the first page. Pass `folder_path="/"` (or `""`) to list the root of the drive.
+
+```python
+# Default drive
+files = list_folder(headers, site_id, "/Shared Documents/My Folder")
+
+# Non-default drive, tuned page size
+files = list_folder(headers, site_id, "/2026/04", drive_id=drive_id, page_size=500)
+
+# Root of a non-default drive
+files = list_folder(headers, site_id, "/", drive_id=drive_id)
+```
 
 ### get_file_metadata
 
-`get_file_metadata(headers: dict, site_id: str, file_path: str) -> dict | None`
+`get_file_metadata(headers: dict, site_id: str, file_path: str, *, drive_id: str | None = None) -> dict | None`
 
 Retrieve the metadata of a file on a SharePoint site.
 
 ```python
 get_file_metadata(headers, site_id, "/Shared Documents/My Folder/file.txt")
+get_file_metadata(headers, site_id, "/2026/04/20/invoice.pdf", drive_id=drive_id)
 ```
 
 ### get_file_content
 
-`get_file_content(headers: dict, site_id: str, file_path: str) -> bytes | None`
+`get_file_content(headers: dict, site_id: str, file_path: str, *, drive_id: str | None = None) -> bytes | None`
 
 Retrieve the raw content of a file on a SharePoint site.
 
@@ -208,9 +276,19 @@ Retrieve the raw content of a file on a SharePoint site.
 get_file_content(headers, site_id, "/Shared Documents/My Folder/file.txt")
 ```
 
+### get_file_content_by_id
+
+`get_file_content_by_id(headers: dict, drive_id: str, item_id: str) -> bytes | None`
+
+Retrieve file content when you already have the drive ID and item ID (e.g. from a change notification or an earlier `list_folder` / `get_file_metadata` call). Bypasses path resolution.
+
+```python
+get_file_content_by_id(headers, drive_id, item_id)
+```
+
 ### upload_file
 
-`upload_file(headers: dict, site_id: str, file_path: str, filename: str, content: bytes | bytearray | memoryview | str, conflict_behavior: str = "rename") -> dict | None`
+`upload_file(headers: dict, site_id: str, file_path: str, filename: str, content: bytes | bytearray | memoryview | str, conflict_behavior: str = "rename", *, drive_id: str | None = None) -> dict | None`
 
 Upload a file to a SharePoint site. Parent folders do not need to exist beforehand. The `conflict_behavior` parameter controls what happens when a file with the same name already exists:
 
@@ -220,21 +298,23 @@ Upload a file to a SharePoint site. Parent folders do not need to exist beforeha
 
 ```python
 upload_file(headers, site_id, "/Shared Documents/Reports", "report.xlsx", file_bytes, conflict_behavior="replace")
+upload_file(headers, site_id, "/2026/04/20", "invoice.pdf", file_bytes, drive_id=drive_id)
 ```
 
 ### download_file
 
-`download_file(headers: dict, site_id: str, file_path: str) -> bytes | None`
+`download_file(headers: dict, site_id: str, file_path: str, download_folder: Path, *, drive_id: str | None = None) -> Path | None`
 
-Download a file from a SharePoint site as bytes.
+Download a file from a SharePoint site into `download_folder`. Returns the `Path` of the downloaded file on success, or `None` on failure.
 
 ```python
-download_file(headers, site_id, "/Shared Documents/My Folder/file.txt")
+from pathlib import Path
+download_file(headers, site_id, "/Shared Documents/My Folder/file.txt", Path("/tmp"))
 ```
 
 ### move_file
 
-`move_file(headers: dict, site_id: str, source_path: str, destination_path: str, new_filename: str | None = None) -> dict | None`
+`move_file(headers: dict, site_id: str, source_path: str, destination_path: str, new_filename: str | None = None, *, drive_id: str | None = None) -> dict | None`
 
 Move a file to a different folder within a SharePoint site. Optionally rename it during the move.
 
@@ -244,7 +324,7 @@ move_file(headers, site_id, "/Shared Documents/Old/file.txt", "/Shared Documents
 
 ### rename_file
 
-`rename_file(headers: dict, site_id: str, file_path: str, new_filename: str) -> dict | None`
+`rename_file(headers: dict, site_id: str, file_path: str, new_filename: str, *, drive_id: str | None = None) -> dict | None`
 
 Rename a file in place on a SharePoint site. Uses `move_file` internally with the same parent path.
 
@@ -254,7 +334,7 @@ rename_file(headers, site_id, "/Shared Documents/My Folder/old_name.txt", "new_n
 
 ### copy_file
 
-`copy_file(headers: dict, site_id: str, source_path: str, destination_path: str, new_filename: str | None = None) -> dict | None`
+`copy_file(headers: dict, site_id: str, source_path: str, destination_path: str, new_filename: str | None = None, *, drive_id: str | None = None) -> dict | None`
 
 Copy a file to a different folder within a SharePoint site. Optionally rename the copy.
 
@@ -264,7 +344,7 @@ copy_file(headers, site_id, "/Shared Documents/Source/file.txt", "/Shared Docume
 
 ### remove_file
 
-`remove_file(headers: dict, site_id: str, file_path: str) -> bool`
+`remove_file(headers: dict, site_id: str, file_path: str, *, drive_id: str | None = None) -> bool`
 
 Remove a file from a SharePoint site. Returns `True` if successful, `False` otherwise.
 
@@ -276,9 +356,9 @@ remove_file(headers, site_id, "/Shared Documents/My Folder/file.txt")
 
 ### get_lists
 
-`get_lists(headers: dict, site_id: str) -> list[dict]`
+`get_lists(headers: dict, site_id: str, *, page_size: int | None = None) -> list[dict]`
 
-Retrieve all lists from a SharePoint site.
+Retrieve all lists from a SharePoint site. Follows `@odata.nextLink` across all pages. Returns `[]` on error. An optional `page_size` tunes the Graph `$top` value on the initial request.
 
 ```python
 get_lists(headers, site_id)
@@ -316,9 +396,9 @@ remove_list(headers, site_id, list_id)
 
 ### get_list_items
 
-`get_list_items(headers: dict, site_id: str, list_id: str, odata_filter: str | None = None) -> list[dict]`
+`get_list_items(headers: dict, site_id: str, list_id: str, odata_filter: str | None = None, *, page_size: int | None = None) -> list[dict] | None`
 
-Retrieve items from a SharePoint list with optional OData filtering.
+Retrieve items from a SharePoint list with optional OData filtering. Follows `@odata.nextLink` across all pages. Returns `None` on error. An optional `page_size` tunes the Graph `$top` value on the initial request.
 
 ```python
 get_list_items(headers, site_id, list_id, odata_filter="fields/Status eq 'Active'")
