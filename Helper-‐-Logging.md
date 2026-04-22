@@ -8,7 +8,7 @@ This is the do-all log manager for WCAP development
 ```
 def create_log(file_level: int, console_level: int, iterations: int, project_name: str, mode: str = "w",
                format: str = "%(asctime)s:%(levelname)s:%(module)s:%(filename)s:%(lineno)d:%(message)s",
-               logging_dir: Path = application_path):
+               logging_dir: Path = APPLICATION_PATH):
 ```
 
 Creates log file(s) with the WCAP standard formatting.
@@ -29,7 +29,7 @@ format help: https://docs.python.org/3/library/logging.html#logrecord-attributes
 
 :param format: Log Format (Default: "%(asctime)s:%(levelname)s:%(module)s:%(filename)s:%(lineno)d:%(message)s")
 
-:param logging_dir: Directory to save log files. (Default: application_path)
+:param logging_dir: Directory to save log files. (Default: APPLICATION_PATH)
 
 ```
 import logging
@@ -44,7 +44,7 @@ create_log(file_level=logging.DEBUG, console_level=logging.INFO, iterations=3, p
 ```
 
 
-`logger = logging.getLogger(__name__)` should be included just below imports in any python file where logging takes place. 
+`logger = logging.getLogger(__name__)` should be included just below imports in any python file where logging takes place.
 
 After that logger can be used as expected:
 
