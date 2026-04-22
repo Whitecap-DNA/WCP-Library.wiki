@@ -1,6 +1,6 @@
 # CredentialManager
 
-The Credential Management in the library is built upon the Vault API. 
+The Credential Management in the library is built upon the Vault API.
 
 It's initiated by passing along the Vault API key for the desired credentials list.
 
@@ -59,7 +59,7 @@ credentials = await CredentialsManager.get_credentials(<username>)
 
 ### get_credential_from_id
 
-`async def get_credential_by_id(self, password_id: int) -> dict:`
+`async def get_credential_from_id(self, password_id: int) -> dict:`
 
 Get credentials [returns](https://github.com/Whitecap-DNA/WCP-Library/wiki/Credentials-%E2%80%90-Expected-Dictionaries) the credentials for the requested passwordID.
 
@@ -73,7 +73,7 @@ credentials = await CredentialsManager.get_credential_from_id(<passwordID>)
 
 Update credentials is used to update existing entries in Password State (the Vault), with whatever is passed to the function.
 
-The return boolean is an indicator on successful update with the Vault. 
+The return boolean is an indicator on successful update with the Vault.
 
 ```
 existing_credentials = await CredentialsManager.get_credentials(<username>)
@@ -99,7 +99,7 @@ The credentials_dict [parameter](https://github.com/Whitecap-DNA/WCP-Library/wik
 
 It's essentially easier to get an existing credential using [get_credential()](https://github.com/Whitecap-DNA/WCP-Library/wiki/Credentials-%E2%80%90-Asynchronous#get_credentials) and modifying it to contain the new passwords information.
 
-The return boolean is an indicator on successful entry with the Vault. 
+The return boolean is an indicator on successful entry with the Vault.
 
 ```
 existing_credentials = await CredentialsManager.get_credentials(<username>)
@@ -109,7 +109,7 @@ new_credentials['UserName'] = "Test-User-Example"
 new_credentials['Password'] = "Test-Pass-Example"
 new_credentials['Notes'] = "This is a test connection for the wiki"
 
-success_state = await CredentialsManager.new_credential(new_credentials)
+success_state = await CredentialsManager.new_credentials(new_credentials)
 
 if success_state == True:
     print("The password was successfully saved in the Vault.")
